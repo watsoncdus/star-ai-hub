@@ -8,6 +8,58 @@
   },
   "projects": [
     {
+      "id": "xingbian",
+      "name": "星变 · 实时 AI 变声与防穿帮视觉控制台 (XingBian)",
+      "shortDesc": "纯本地离线的实时 AI 变声与防穿帮四模式虚拟摄像头控制台，无缝路由至腾讯会议 / Zoom，支持外挂 RVC v2 / Seed-VC / FasterLivePortrait ONNX 模型与动态主从音画对齐。",
+      "category": "AI 音视频",
+      "status": "released",
+      "allowWaitlist": true,
+      "waitlistLabel": "申请 Windows RTX 4090 版 / 定制支持",
+      "version": "v1.0.0",
+      "updatedAt": "2026-12-16",
+      "icon": "XB",
+      "accent": "#6366f1",
+      "platforms": [
+        "macOS",
+        "Windows"
+      ],
+      "tags": [
+        "实时 AI 变声",
+        "防穿帮变脸",
+        "音画同步",
+        "闭源发行"
+      ],
+      "liveUrl": "",
+      "downloads": [
+        {
+          "platform": "macOS Apple Silicon (M1–M4 · 免 Python 原生编译包)",
+          "label": "下载 macOS 发行包 (.dmg)",
+          "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xingbian-v1.0.0/XingBian-v1.0.0-macOS-arm64.dmg",
+          "mirrorUrl": "",
+          "size": "167.03 MB",
+          "sha256": "7d4871712d0b8f89e615f798a8eb7c5ff2edb38c07e4624c4a29e4b33074a15d"
+        }
+      ],
+      "features": [
+        "100% 本地离线独立编译发行：无需预装 Python，17 个核心音视频与调度模块已编译为原生 ARM64 机器码，内置 Apple CoreML/ANE 硬件加速、MediaPipe 离线防穿帮追踪模型与 3 位高写实 AI 合成虚拟人",
+        "双引擎低延迟实时变声：内置神经音色与纯 DSP 变调双引擎，同时开放即插即用本地 AI 插件槽（RVC v2 ONNX 音色权重与 Seed-VC 零样本流式克隆），配合会议级降噪、VAD 门限与 Watchdog 防卡顿熔断",
+        "防穿帮四模式虚拟摄像头：自由切换参考人像驱动、原生面部重塑（肤色/五官/发色调整）、内置高写实 AI 虚拟人与风格化卡通化身，支持外挂 FasterLivePortrait ONNX，并内置手挡嘴、低头喝水、眼镜反光与大角度侧脸防穿帮护盾",
+        "动态主从音画对齐与独立开关：支持「仅变声」「仅变脸」「音画同开」一键组合切换及 Cmd/Ctrl+Shift+V 紧急直通保护，自动将较快流对齐至较慢流确保会议口型与声音同步",
+        "会议软件无缝路由：macOS 配合免费 BlackHole 2ch + OBS Virtual Camera、Windows 配合 VB-Cable + OBS Virtual Camera 即可直接接入腾讯会议与 Zoom，核心源码完全私有闭源保护"
+      ],
+      "installSteps": [
+        "macOS Apple Silicon (M1/M2/M3/M4)：点击上方「下载 macOS 发行包 (.dmg)」并核对 SHA256 校验值。",
+        "双击打开 .dmg 镜像，将 XingBian.app 拖入 Applications（应用程序）文件夹；首次打开右键点击「打开」（或在终端执行 xattr -cr /Applications/XingBian.app）并授予麦克风与摄像头权限。",
+        "接入腾讯会议 / Zoom：安装免费虚拟声卡 BlackHole 2ch 与 OBS Studio（开启一次 OBS Virtual Camera）；在星变控制台将音频输出设为 BlackHole 2ch，在会议软件中分别选择 BlackHole 2ch 麦克风与 OBS Virtual Camera 摄像头。",
+        "可选高阶外挂模型：首次运行后可将 RVC v2 ONNX、Seed-VC 或 FasterLivePortrait ONNX 权重放入 ~/Library/Application Support/XingBian/models/ 对应子目录即可热加载。",
+        "Windows (NVIDIA RTX 4090 / CUDA) 独立安装包采用受邀打包分发，可点击「申请 Windows RTX 4090 版 / 定制支持」获取。"
+      ],
+      "changelog": [
+        "v1.0.0 (2026-12-16)：首个公开发布的 macOS Apple Silicon (arm64) 独立闭源发行版（.dmg）；经 12 轮对抗质检与 237 项自动化回归验证，集成混合模块化 AI 插件架构（RVC v2 / Seed-VC / FasterLivePortrait）、四模式防穿帮护盾、动态主从音画对齐与离线 MediaPipe / 合成虚拟人资产。"
+      ],
+      "license": "闭源专有许可 · 公开门户仅分发编译后的运行产物与安装文档，核心源代码与私有素材完全隔离保护；人像与声音功能仅限本人或知情同意场景离线使用"
+    },
+    {
       "id": "xing-unified-console",
       "name": "星八客 · 多平台矩阵统一指挥台 (Xing Unified Console)",
       "shortDesc": "面向多设备与多平台运营的一体化 Windows 桌面指挥台，集成星图定时发布、星说智能互动、星圈私域协同、实时未读聚合、可视化多机投屏与多级权限工作台。",
