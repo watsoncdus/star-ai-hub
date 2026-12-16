@@ -8,6 +8,59 @@
   },
   "projects": [
     {
+      "id": "xing-voice-bridge",
+      "name": "星八客实时语音桥 (XingVoiceBridge)",
+      "shortDesc": "手机与电脑 AI 语音助手（Antigravity）之间的低延迟双向 24kHz PCM 语音桥，支持双端实时对话文字同步、多电脑一键热切换、锁屏保活与硬件级外放增响。",
+      "category": "AI 语音工具",
+      "status": "released",
+      "allowWaitlist": true,
+      "waitlistLabel": "申请桌面端 / iOS 内测",
+      "version": "v3.4.0",
+      "updatedAt": "2026-12-16",
+      "icon": "VB",
+      "accent": "#0284c7",
+      "platforms": [
+        "Android",
+        "iOS",
+        "macOS",
+        "Windows"
+      ],
+      "tags": [
+        "24kHz 低延迟语音",
+        "实时双端文字",
+        "多设备一键切换",
+        "闭源发行"
+      ],
+      "liveUrl": "",
+      "downloads": [
+        {
+          "platform": "Android 8.0+ (独立 APK · 免 Google Play)",
+          "label": "下载 Android 原生客户端 (.apk)",
+          "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xing-voice-bridge-v3.4.0/XingVoiceBridge_v3.4.0_Android.apk",
+          "mirrorUrl": "",
+          "size": "5.24 MB",
+          "sha256": "0c178a101139c5e7dd5105ce60133677862d9118e6eaf5885dd86372fa662c3a"
+        }
+      ],
+      "features": [
+        "24kHz 单声道低延迟双向 PCM 语音传输，内置 220ms 自适应防抖缓冲与广播级电平均衡，句间停顿不断流",
+        "Android 端采用原生 AudioRecord/AudioTrack 硬件 AEC 回声消除 + 外放增益与前台服务锁屏保活，免 Google Play 依赖",
+        "双端实时通话文字同步：手机端与电脑端实时展示双方对话气泡，并支持在手机端直接打字下发指令",
+        "多设备管理与一键热切换：同一部手机可保存多台 macOS / Windows 电脑配置，点选卡片即可毫秒级切换通话目标",
+        "配套电脑端（macOS / Windows）支持自动唤醒桌面 AI 语音模式与虚拟声卡零回声路由，核心源码闭源保护"
+      ],
+      "installSteps": [
+        "Android 手机：点击上方「下载 Android 原生客户端 (.apk)」，安装后允许麦克风、通知与相机（用于离线扫码）权限。",
+        "打开应用后扫描或粘贴电脑端语音桥生成的专属配对二维码 / 链接，即可一键接通语音与实时文字同步。",
+        "多台电脑用户可依次扫码保存设备名称（如「办公室 Windows」「随身 MacBook」），在顶部设备列表一键切换。",
+        "macOS / Windows 桌面伴侣端与 iOS 原生客户端（TestFlight）目前采用闭源受邀分发，请点击「申请桌面端 / iOS 内测」获取专属安装包。"
+      ],
+      "changelog": [
+        "v3.4.0 (2026-12-16)：正式上线 Android 原生 V2 签名 APK（零 Google Play 依赖）、双端实时通话文字同步、手机打字直发、多电脑一键热切换、广播级音频均衡与外放增响。"
+      ],
+      "license": "闭源商业发行 · 公开门户仅分发闭源编译客户端与使用说明，核心源码与私有中转服务完全隔离"
+    },
+    {
       "id": "json-toolkit",
       "name": "JSON 格式化与对比工具",
       "shortDesc": "本地离线 JSON 美化、按 Key 排序、一键压缩与双栏字段级 Diff 对比。",

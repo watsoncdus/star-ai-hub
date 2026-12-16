@@ -182,8 +182,12 @@
       liveLink.rel = "noopener noreferrer";
       actionBar.appendChild(liveLink);
     }
-    if (project.status === "beta-waitlist") {
-      const waitBtn = el("button", "btn", "申请内测资格");
+    if (project.status === "beta-waitlist" || project.allowWaitlist) {
+      const waitBtn = el(
+        "button",
+        project.status === "beta-waitlist" ? "btn" : "btn btn-ghost",
+        project.waitlistLabel || "申请内测资格"
+      );
       waitBtn.type = "button";
       waitBtn.addEventListener("click", () => {
         closeDetailModal();
