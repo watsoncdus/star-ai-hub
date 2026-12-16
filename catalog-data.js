@@ -134,19 +134,19 @@ window.STAR_AI_HUB_CATALOG = {
       "downloads": [
         {
           "platform": "macOS / Linux",
-          "label": "下载发行包 (.zip) — 请替换为你的 GitHub Releases 链接",
-          "url": "https://github.com/watsoncdus/star-ai-hub/releases/latest",
+          "label": "直接下载安装包 (.zip)",
+          "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/v0.1.0/web-software-factory-v0.1.0.zip",
           "mirrorUrl": "",
-          "size": "约 120 KB",
-          "sha256": "RELEASE_SHA256_PLACEHOLDER_REPLACE_ON_PUBLISH"
+          "size": "62 KB",
+          "sha256": "b8016c77921802b105f84eb152f3641d3d69f409c5cf82e95651001a802e49c1"
         },
         {
           "platform": "Windows",
-          "label": "下载发行包 (.zip) — 请替换为你的 GitHub Releases 链接",
-          "url": "https://github.com/watsoncdus/star-ai-hub/releases/latest",
+          "label": "直接下载安装包 (.zip)",
+          "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/v0.1.0/web-software-factory-v0.1.0.zip",
           "mirrorUrl": "",
-          "size": "约 120 KB",
-          "sha256": "RELEASE_SHA256_PLACEHOLDER_REPLACE_ON_PUBLISH"
+          "size": "62 KB",
+          "sha256": "b8016c77921802b105f84eb152f3641d3d69f409c5cf82e95651001a802e49c1"
         }
       ],
       "features": [
@@ -156,9 +156,9 @@ window.STAR_AI_HUB_CATALOG = {
         "可插拔 AI Provider：支持本地 agy CLI、Gemini 4 API 与 OpenAI 兼容接口"
       ],
       "installSteps": [
-        "确保本机已安装 Python 3.9+（无需额外第三方运行依赖）。",
-        "下载并解压发行包到工作目录，将插件目录放入 ~/.gemini/config/plugins/web-software-factory/。",
-        "运行 python3 factory_cli.py init && python3 factory_cli.py run --provider mock 即可验证整条流水线。",
+        "点击上方「直接下载安装包 (.zip)」下载 web-software-factory-v0.1.0.zip 并解压。",
+        "macOS / Linux 在解压目录运行 ./install.sh；Windows 在 PowerShell 运行 .\\install.ps1 即可自动安装 Antigravity 插件。",
+        "进入 engine 目录运行 python3 factory_cli.py init && python3 factory_cli.py run --provider mock 即可验证完整流水线。",
         "接入真实模型时可切换 --provider agy、--provider gemini 或 --provider openai_compat。"
       ],
       "changelog": [
