@@ -1,0 +1,94 @@
+name: Deploy Star AI Hub to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+  repository_dispatch:
+    types: ["project-release"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  update-catalog-if-dispatched:
+    if: github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout hub repository
+        uses: actions/checkout@v4
+
+      - name: Upsert dispatched project release into projects.json
+        env:
+          PAYLOAD: ${{ toJson(github.event.client_payload) }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+
+          payload = json.loads(os.environ["PAYLOAD"])
+          proj_id = str(payload["id"]).strip()
+          pfile = Path("projects.json")
+          data = json.loads(pfile.read_text(encoding="utf-8"))
+          projects = data.setdefault("projects", [])
+
+          updated = False
+          for idx, item in enumerate(projects):
+              if item.get("id") == proj_id:
+                  projects[idx].update(payload)
+                  updated = True
+                  break
+          if not updated:
+              projects.insert(0, payload)
+
+          pfile.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          subprocess.run(["python3", "scripts/sync_workspace_apps.py"], check=True)
+          PY
+
+      - name: Commit updated catalog
+        run: |
+          git config user.name "Star AI Hub Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add projects.json catalog-data.js
+          git diff --cached --quiet || git commit -m "chore(catalog): sync ${{ github.event.client_payload.id }} ${{ github.event.client_payload.version }}"
+          git push
+
+  build-and-deploy:
+    needs: [update-catalog-if-dispatched]
+    if: always() && (needs.update-catalog-if-dispatched.result == 'success' || needs.update-catalog-if-dispatched.result == 'skipped')
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Sync catalog fallback and verify site
+        run: |
+          python3 scripts/sync_workspace_apps.py
+          python3 tests/verify.py
+
+      - name: Stage public static site artifact
+        run: |
+          mkdir -p _site
+          cp index.html styles.css app.js projects.json catalog-data.js _site/
+          if [ -d apps ]; then cp -r apps _site/; fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
