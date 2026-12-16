@@ -8,6 +8,56 @@
   },
   "projects": [
     {
+      "id": "xing-unified-console",
+      "name": "星八客 · 多平台矩阵统一指挥台 (Xing Unified Console)",
+      "shortDesc": "面向多设备与多平台运营的一体化 Windows 桌面指挥台，集成星图定时发布、星说智能互动、星圈私域协同、实时未读聚合、可视化多机投屏与多级权限工作台。",
+      "category": "AI 自动化",
+      "status": "released",
+      "allowWaitlist": true,
+      "waitlistLabel": "申请企业版部署支持",
+      "version": "v6.0.44",
+      "updatedAt": "2026-12-16",
+      "icon": "X8",
+      "accent": "#0f766e",
+      "platforms": [
+        "Windows"
+      ],
+      "tags": [
+        "多平台矩阵",
+        "桌面指挥台",
+        "AI 拟稿防封",
+        "闭源发行"
+      ],
+      "liveUrl": "",
+      "downloads": [
+        {
+          "platform": "Windows 10 / 11 (64 位 · 免 Python 编译包)",
+          "label": "下载 Windows 发行包 (.zip)",
+          "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xing-unified-console-v6.0.44/XingUnifiedConsole-v6.0.44-win64.zip",
+          "mirrorUrl": "",
+          "size": "162.19 MB",
+          "sha256": "5af01f1f6ec1c0f65e9a42251ac441fed058ca0f6a10cd8fb6cca7928909f36f"
+        }
+      ],
+      "features": [
+        "原生 Windows Edge WebView2 商业桌面端，单实例托盘常驻、防重复启动，解压即用无需预装 Python 环境",
+        "统一整合星图图文发布、星说精准互动、星圈私域协同与实时未读收件箱，支持按优先等级分流与人工审核编辑",
+        "内置公域防封敏感词校验、多渠道资料包钩子严格匹配、防刷屏冷却及闲时错峰防风控调度",
+        "内置 scrcpy 与 ADB 运行时组件，支持多台 Android 终端集中绑定、一键高清投屏与可视化状态巡检",
+        "支持自定义接入 DeepSeek、Gemini 及 OpenAI 兼容大模型接口，全部运行状态与配置本地独立存储，核心源码闭源保护"
+      ],
+      "installSteps": [
+        "点击上方「下载 Windows 发行包 (.zip)」并核对 SHA256 校验值。",
+        "将压缩包解压至不含特殊字符的本地路径（推荐如 D:\\XingUnifiedConsole\\）。",
+        "双击 XingUnifiedConsole.exe 启动主程序（首次运行若出现 Windows SmartScreen 提示，点击「更多信息 → 仍要运行」）。",
+        "打开右上角设置填入您的自定义大模型 API Key 并按向导绑定 Android 设备即可开始使用；需要团队多端协同或定制部署可点击「申请企业版部署支持」。"
+      ],
+      "changelog": [
+        "v6.0.44 (2026-12-16)：首个公开发布的 Windows 64 位独立编译发行版；内置星图/星说/星圈统一调度、防焦点丢失 AI 拟稿编辑器、严格匹配资料包钩子引擎、闲时互加守护进程及内置 scrcpy/ADB 运行时。"
+      ],
+      "license": "闭源商业许可 · 公开门户仅分发编译后的 Windows 运行产物与安装文档，核心源代码与私有配置完全隔离保护"
+    },
+    {
       "id": "xing-voice-bridge",
       "name": "星八客实时语音桥 (XingVoiceBridge)",
       "shortDesc": "手机与电脑 AI 语音助手（Antigravity）之间的低延迟双向 24kHz PCM 语音桥，支持双端实时对话文字同步、多电脑一键热切换、锁屏保活与硬件级外放增响。",
