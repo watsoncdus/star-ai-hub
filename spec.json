@@ -1,0 +1,54 @@
+{
+  "app_title": "Star AI Hub — 软件项目展示与下载门户",
+  "tagline": "聚合展示自研 AI 工具与软件产物，支持在线体验、安装包下载与内测预约",
+  "description": "Star AI Hub 是基于静态架构与数据驱动目录构建的免费软件展示与分发门户，源码私有隔离，对外提供软件说明、在线体验、多平台下载与内测队列。",
+  "theme_accent": "#4f46e5",
+  "features": [
+    "基于 projects.json 数据驱动的软件目录，增改项目无需改页面代码",
+    "支持分类筛选、运行平台筛选与实时关键词搜索",
+    "支持三种分发模式：在线体验（Web 工具）、安装包下载（Releases 直链 + SHA256 校验）、内测预约（早期商用项目保护）",
+    "交互式项目详情弹窗（核心功能、安装步骤、更新日志、闭源许可声明）与内测预约表单",
+    "内置 sync_workspace_apps.py 同步脚本与 GitHub Pages / 跨机 GitHub Actions 自动发布流水线"
+  ],
+  "required_dom_ids": [
+    "theme-toggle",
+    "stat-total",
+    "stat-live",
+    "stat-download",
+    "stat-beta",
+    "search-input",
+    "category-filters",
+    "platform-filter",
+    "projects-grid",
+    "empty-state",
+    "status-bar",
+    "detail-modal",
+    "detail-close",
+    "detail-body",
+    "waitlist-modal",
+    "waitlist-close",
+    "waitlist-form",
+    "waitlist-project",
+    "waitlist-contact",
+    "waitlist-note",
+    "waitlist-result"
+  ],
+  "acceptance_criteria": [
+    "所有 21 个核心 DOM 契约 ID 均存在于 index.html 且与 app.js 严格一一对应",
+    "支持 HTTP 加载 projects.json 及离线 file:// 降级加载 catalog-data.js",
+    "分类、平台与搜索联合筛选准确，详情弹窗与内测预约弹窗交互无报错",
+    "通过全部 6 层确定性门禁且桌面/移动端零横向溢出"
+  ],
+  "files_plan": [
+    "index.html",
+    "styles.css",
+    "app.js",
+    "projects.json",
+    "catalog-data.js",
+    "README.md",
+    "tests/verify.py",
+    "scripts/sync_workspace_apps.py",
+    ".github/workflows/deploy-pages.yml",
+    "scripts/notify-hub-workflow.example.yml"
+  ]
+}

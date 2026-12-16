@@ -1,0 +1,29 @@
+{
+  "slug": "star-ai-hub",
+  "title": "Star AI Hub — 软件项目展示与下载门户",
+  "template": "static-web-tool",
+  "provider": "antigravity-direct",
+  "model": "gemini-4-neon",
+  "attempts": 1,
+  "self_healed": false,
+  "duration_sec": 1.0,
+  "built_at": "2026-12-16T12:01:52+00:00",
+  "verification": {
+    "passed": true,
+    "checks_run": [
+      "manifest",
+      "html",
+      "css_js",
+      "spec_contract",
+      "http_smoke",
+      "custom_tests"
+    ],
+    "error_count": 0,
+    "warning_count": 0,
+    "issues": [],
+    "metrics": {
+      "html_id_count": 21,
+      "js_queried_ids": 54
+    }
+  }
+}

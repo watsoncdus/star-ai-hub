@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="25/5 分钟专注倒计时、任务清单与本地今日统计" />
+  <title>番茄钟与专注任务计时器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>番茄钟与专注任务计时器</h1>
+        <p class="muted">25/5 分钟专注倒计时、任务清单与本地今日统计</p>
+      </div>
+      <button id="theme-toggle" class="btn btn-ghost" type="button">切换主题</button>
+    </div>
+  </header>
+
+  <main class="container workspace grid-2">
+    <section class="card">
+      <div class="toolbar">
+        <button id="mode-focus" class="btn" type="button">专注 25:00</button>
+        <button id="mode-short" class="btn btn-ghost" type="button">短休 05:00</button>
+        <button id="mode-long" class="btn btn-ghost" type="button">长休 15:00</button>
+      </div>
+      <div id="timer-display" class="timer-clock">25:00</div>
+      <div class="toolbar" style="justify-content: center;">
+        <button id="btn-start" class="btn" type="button">开始专注</button>
+        <button id="btn-pause" class="btn btn-ghost" type="button">暂停</button>
+        <button id="btn-reset" class="btn btn-ghost" type="button">重置</button>
+      </div>
+      <div class="kpi" style="margin-top: 16px; text-align: center;">
+        <div class="kpi-label">今日完成番茄数</div>
+        <div id="completed-count" class="kpi-value">0</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>专注任务清单</h2>
+      <div class="toolbar">
+        <input id="task-input" type="text" placeholder="输入一个要完成的专注任务..." />
+        <button id="btn-add-task" class="btn" type="button">添加任务</button>
+      </div>
+      <div id="task-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">Built by Web Software Factory</footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

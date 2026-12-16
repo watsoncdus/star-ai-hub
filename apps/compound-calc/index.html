@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="实时测算本金、月定投、年化收益率与逐年资产增长明细" />
+  <title>个人复利与定投收益计算器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>个人复利与定投收益计算器</h1>
+        <p class="muted">实时测算本金、月定投、年化收益率与逐年资产增长明细</p>
+      </div>
+      <button id="theme-toggle" class="btn btn-ghost" type="button">切换主题</button>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <section class="card">
+      <div class="form-grid">
+        <div>
+          <label for="input-principal">初始本金（元）</label>
+          <input id="input-principal" type="number" value="50000" min="0" step="1000" />
+        </div>
+        <div>
+          <label for="input-monthly">每月定投（元）</label>
+          <input id="input-monthly" type="number" value="3000" min="0" step="500" />
+        </div>
+        <div>
+          <label for="input-rate">预期年化收益率（%）</label>
+          <input id="input-rate" type="number" value="8" min="0" max="50" step="0.5" />
+        </div>
+        <div>
+          <label for="input-years">投资年限（年）</label>
+          <input id="input-years" type="number" value="15" min="1" max="50" step="1" />
+        </div>
+      </div>
+      <div class="toolbar">
+        <button id="btn-calculate" class="btn" type="button">立即测算</button>
+        <button id="btn-export-csv" class="btn btn-ghost" type="button">导出 CSV 明细</button>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">最终资产总额</div>
+          <div id="kpi-final" class="kpi-value">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">累计投入本金</div>
+          <div id="kpi-invested" class="kpi-value">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">累计复利收益</div>
+          <div id="kpi-profit" class="kpi-value">0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>逐年资产增长趋势</h2>
+      <div id="growth-chart" style="width: 100%; overflow-x: auto;"></div>
+    </section>
+
+    <section class="card">
+      <h2>年度资产明细表</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>年份</th>
+              <th>累计投入</th>
+              <th>累计收益</th>
+              <th>年末资产</th>
+            </tr>
+          </thead>
+          <tbody id="yearly-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">Built by Web Software Factory</footer>
+  <script src="app.js" defer></script>
+</body>
+</html>

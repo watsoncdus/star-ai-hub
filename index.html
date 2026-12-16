@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Star AI Hub — 自研软件项目展示、使用说明、在线工具体验与安装包免费分发门户。" />
+  <title>Star AI Hub — 软件项目展示与下载门户</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="currentColor" />
+            <path d="M18 7.5L21.1 14.3L28.5 15.2L23 20.3L24.4 27.6L18 24L11.6 27.6L13 20.3L7.5 15.2L14.9 14.3L18 7.5Z" fill="#FFFFFF" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Star AI Hub</h1>
+          <p class="muted">自研 AI 软件与自动化工具分发中心</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn btn-ghost" type="button" aria-pressed="false">切换深色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <section class="hero card">
+      <div class="hero-copy">
+        <span class="eyebrow">闭源发行 · 免费体验 · 多平台直链</span>
+        <h2>发现、安装并即刻体验 Star AI Hub 全部软件产品</h2>
+        <p class="hero-desc">
+          聚合展示 Web 在线工具、桌面客户端、AI 自动化插件与内测前瞻项目。每个项目均提供完整功能说明、安装指南与安全分发渠道，源码私有托管、产物开箱即用。
+        </p>
+      </div>
+      <div class="stats-grid" aria-label="门户统计概览">
+        <div class="stat-tile">
+          <span class="stat-label">收录软件</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">在线即用</span>
+          <strong id="stat-live" class="stat-value stat-accent-green">0</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">开放下载</span>
+          <strong id="stat-download" class="stat-value stat-accent-blue">0</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="stat-label">内测前瞻</span>
+          <strong id="stat-beta" class="stat-value stat-accent-purple">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="card filter-panel" aria-label="筛选与搜索">
+      <div class="filter-row">
+        <div class="search-box">
+          <input
+            id="search-input"
+            type="text"
+            aria-label="搜索软件名称、功能或标签"
+            placeholder="搜索软件名称、功能或标签（例如：JSON、番茄钟、插件、内测）..."
+          />
+        </div>
+        <div class="platform-box">
+          <select id="platform-filter" aria-label="按运行平台筛选">
+            <option value="all">全部平台</option>
+            <option value="Web">Web 浏览器</option>
+            <option value="macOS">macOS</option>
+            <option value="Windows">Windows</option>
+            <option value="Linux">Linux</option>
+          </select>
+        </div>
+      </div>
+      <div id="category-filters" class="pill-group" role="tablist" aria-label="按软件分类筛选"></div>
+      <div id="status-bar" class="status-bar" role="status" aria-live="polite">正在加载软件目录...</div>
+    </section>
+
+    <section aria-label="软件项目列表">
+      <div id="projects-grid" class="projects-grid"></div>
+      <div id="empty-state" class="card empty-state" hidden>
+        <h3>没有找到匹配的软件项目</h3>
+        <p class="muted">请尝试更换关键词，或切换为「全部分类 / 全部平台」。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p><strong>Star AI Hub</strong> · 静态门户由 GitHub Pages / Cloudflare Pages 免费托管，公开展示使用说明与发行产物，核心源码受版权保护。</p>
+  </footer>
+
+  <!-- Project Detail & Download Modal -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="软件详情与下载说明" hidden>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2>软件详情与安装说明</h2>
+        <button id="detail-close" class="btn btn-ghost" type="button" aria-label="关闭详情弹窗">关闭 ✕</button>
+      </div>
+      <div id="detail-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Beta Waitlist Modal -->
+  <div id="waitlist-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="申请内测资格" hidden>
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-head">
+        <h2>申请内测 / 商务预览</h2>
+        <button id="waitlist-close" class="btn btn-ghost" type="button" aria-label="关闭预约弹窗">关闭 ✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="waitlist-form" class="waitlist-form">
+          <div class="field">
+            <label for="waitlist-project">预约项目</label>
+            <input id="waitlist-project" type="text" readonly />
+          </div>
+          <div class="field">
+            <label for="waitlist-contact">您的邮箱或微信号（必填）</label>
+            <input id="waitlist-contact" type="text" required placeholder="例如：name@example.com 或微信号" />
+          </div>
+          <div class="field">
+            <label for="waitlist-note">使用场景或需求说明（选填）</label>
+            <textarea id="waitlist-note" rows="3" placeholder="简述您的操作系统（macOS/Windows）和期望功能..."></textarea>
+          </div>
+          <button class="btn btn-primary-full" type="submit">提交预约并生成申请信息</button>
+        </form>
+        <div id="waitlist-result" class="status-bar" role="status" aria-live="polite" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="catalog-data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

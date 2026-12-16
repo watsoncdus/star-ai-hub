@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="本地离线格式化、压缩、校验并对比两段 JSON 数据" />
+  <title>JSON 格式化与对比工具</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>JSON 格式化与对比工具</h1>
+        <p class="muted">本地离线格式化、压缩、校验并对比两段 JSON 数据</p>
+      </div>
+      <button id="theme-toggle" class="btn btn-ghost" type="button">切换主题</button>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <section class="card">
+      <div class="toolbar">
+        <button id="btn-format" class="btn" type="button">美化格式化</button>
+        <button id="btn-minify" class="btn btn-ghost" type="button">压缩为一行</button>
+        <button id="btn-diff" class="btn btn-ghost" type="button">对比左右差异</button>
+        <button id="btn-copy" class="btn btn-ghost" type="button">复制输出</button>
+      </div>
+      <div class="grid-2">
+        <div>
+          <label for="json-input-a"><strong>JSON A（主输入）</strong></label>
+          <textarea id="json-input-a" class="code-area" rows="12">{"service":"web-factory","version":1,"features":["spec","build","verify"]}</textarea>
+        </div>
+        <div>
+          <label for="json-input-b"><strong>JSON B（用于 Diff 对比）</strong></label>
+          <textarea id="json-input-b" class="code-area" rows="12">{"service":"web-factory","version":2,"features":["spec","build","verify","self-heal"]}</textarea>
+        </div>
+      </div>
+      <div id="status-bar" class="status-bar" role="status" aria-live="polite">就绪：点击上方按钮格式化或对比 JSON。</div>
+    </section>
+
+    <section class="card">
+      <h2>输出结果</h2>
+      <pre id="json-output" class="code-area"></pre>
+    </section>
+  </main>
+
+  <footer class="footer container">Built by Web Software Factory</footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
