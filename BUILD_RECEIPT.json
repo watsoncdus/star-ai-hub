@@ -7,13 +7,14 @@
   "attempts": 1,
   "self_healed": false,
   "duration_sec": 1.0,
-  "built_at": "2026-12-16T12:01:52+00:00",
+  "built_at": "2026-12-17T15:19:06+00:00",
   "verification": {
     "passed": true,
     "checks_run": [
       "manifest",
       "html",
       "css_js",
+      "node_syntax",
       "spec_contract",
       "http_smoke",
       "custom_tests"
