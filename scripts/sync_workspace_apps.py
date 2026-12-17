@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -14,6 +15,7 @@ WORKSPACE_ROOT = HUB_DIR.parent
 PROJECTS_JSON = HUB_DIR / "projects.json"
 CATALOG_JS = HUB_DIR / "catalog-data.js"
 APPS_DIR = HUB_DIR / "apps"
+SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 
 EXCLUDED_NAMES = {
     ".git",
@@ -31,6 +33,9 @@ EXCLUDED_NAMES = {
 def sync_apps(catalog: dict) -> list[str]:
     synced: list[str] = []
     APPS_DIR.mkdir(parents=True, exist_ok=True)
+    hub_resolved = HUB_DIR.resolve()
+    ws_resolved = WORKSPACE_ROOT.resolve()
+    apps_resolved = APPS_DIR.resolve()
 
     for proj in catalog.get("projects", []):
         live_url = str(proj.get("liveUrl") or "").strip()
@@ -40,10 +45,24 @@ def sync_apps(catalog: dict) -> list[str]:
         if len(parts) < 2:
             continue
         slug = parts[1]
-        source_dir = WORKSPACE_ROOT / slug
+        if not SAFE_SLUG_RE.match(slug):
+            raise ValueError(f"Unsafe app slug in liveUrl '{live_url}': '{slug}'")
+        source_dir = (WORKSPACE_ROOT / slug).resolve()
+        try:
+            source_dir.relative_to(ws_resolved)
+        except ValueError as exc:
+            raise ValueError(f"Source app path escapes workspace root: {source_dir}") from exc
+        if source_dir == hub_resolved:
+            raise ValueError(f"Refusing to recursively sync hub directory into itself: {slug}")
         if not source_dir.exists() or not source_dir.is_dir():
             continue
-        dest_dir = APPS_DIR / slug
+        dest_dir = (APPS_DIR / slug).resolve()
+        try:
+            dest_dir.relative_to(apps_resolved)
+        except ValueError as exc:
+            raise ValueError(f"Destination path escapes apps directory: {dest_dir}") from exc
+        if dest_dir == apps_resolved:
+            raise ValueError("Refusing to overwrite apps root directory.")
         if dest_dir.exists():
             shutil.rmtree(dest_dir)
         shutil.copytree(

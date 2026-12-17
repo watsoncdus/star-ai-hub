@@ -333,7 +333,7 @@ window.STAR_AI_HUB_CATALOG = {
           "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/v0.1.1/web-software-factory-v0.1.1.zip",
           "mirrorUrl": "",
           "size": "58 KB",
-          "sha256": "1c3eb4bfb6b204e929c166c18afce9fbd4f919eeddcb5531a3fe5528a85e0862"
+          "sha256": "de7360a55099903c5d6f6a9acf46a56e7f2bdf721cf3cb3c374bf9e2afdfdcda"
         }
       ],
       "features": [
