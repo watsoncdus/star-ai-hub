@@ -67,12 +67,9 @@ jobs:
           git diff --cached --quiet || git commit -m "chore(catalog): sync ${PROJ_ID} ${PROJ_VER}"
           git push
 
-  build-and-deploy:
+  build:
     needs: [update-catalog-if-dispatched]
     if: always() && (needs.update-catalog-if-dispatched.result == 'success' || needs.update-catalog-if-dispatched.result == 'skipped')
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout latest main
@@ -99,6 +96,13 @@ jobs:
         with:
           path: "_site"
 
+  deploy:
+    needs: [build]
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
