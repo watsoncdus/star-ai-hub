@@ -5,8 +5,8 @@ window.STAR_AI_HUB_CATALOG = {
     "name": "Star AI Hub",
     "tagline": "精选自研 AI 软件与自动化工具中心 · 免费下载 · 在线即用 · 内测抢先体验",
     "author": "Star Studio",
-    "contactEmail": "hello@star-ai-hub.example",
-    "licenseNotice": "本门户展示软件均为原创发行产物。公开页面仅提供使用说明、在线工具与编译安装包分发，核心源码受版权保护。"
+    "licenseNotice": "本门户展示软件均为原创发行产物。公开页面仅提供使用说明、在线工具与编译安装包分发，核心源码受版权保护。",
+    "contactUrl": "https://github.com/watsoncdus/star-ai-hub/issues"
   },
   "projects": [
     {
@@ -311,8 +311,8 @@ window.STAR_AI_HUB_CATALOG = {
       "shortDesc": "面向 Antigravity 的端到端批量建站引擎：需求队列、标准脚手架、6 层确定性门禁与自愈修复闭环。",
       "category": "AI 插件",
       "status": "released",
-      "version": "v0.1.0",
-      "updatedAt": "2026-12-16",
+      "version": "v0.1.1",
+      "updatedAt": "2026-12-17",
       "icon": "AI",
       "accent": "#4f46e5",
       "platforms": [
@@ -328,20 +328,12 @@ window.STAR_AI_HUB_CATALOG = {
       "liveUrl": "",
       "downloads": [
         {
-          "platform": "macOS / Linux",
-          "label": "直接下载安装包 (.zip)",
-          "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/v0.1.0/web-software-factory-v0.1.0.zip",
+          "platform": "macOS / Linux / Windows (Python 3.9+ 通用发行包)",
+          "label": "下载跨平台发行包 (.zip)",
+          "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/v0.1.1/web-software-factory-v0.1.1.zip",
           "mirrorUrl": "",
-          "size": "62 KB",
-          "sha256": "b8016c77921802b105f84eb152f3641d3d69f409c5cf82e95651001a802e49c1"
-        },
-        {
-          "platform": "Windows",
-          "label": "直接下载安装包 (.zip)",
-          "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/v0.1.0/web-software-factory-v0.1.0.zip",
-          "mirrorUrl": "",
-          "size": "62 KB",
-          "sha256": "b8016c77921802b105f84eb152f3641d3d69f409c5cf82e95651001a802e49c1"
+          "size": "58 KB",
+          "sha256": "78491808e3f352af711bea26d048a50d9ac57ec78ff11fd90ec916b791480ac9"
         }
       ],
       "features": [
@@ -351,12 +343,13 @@ window.STAR_AI_HUB_CATALOG = {
         "可插拔 AI Provider：支持本地 agy CLI、Gemini 4 API 与 OpenAI 兼容接口"
       ],
       "installSteps": [
-        "点击上方「直接下载安装包 (.zip)」下载 web-software-factory-v0.1.0.zip 并解压。",
-        "macOS / Linux 在解压目录运行 ./install.sh；Windows 在 PowerShell 运行 .\\install.ps1 即可自动安装 Antigravity 插件。",
-        "进入 engine 目录运行 python3 factory_cli.py init && python3 factory_cli.py run --provider mock 即可验证完整流水线。",
+        "点击上方「下载跨平台发行包 (.zip)」下载 web-software-factory-v0.1.1.zip 并解压到任意目录。",
+        "macOS / Linux 运行 ./install.sh；Windows PowerShell 运行 .\\install.ps1，安装脚本会自动配置本机引擎路径并安装 Antigravity 插件。",
+        "进入解压后的 engine 目录运行 python3 factory_cli.py init && python3 factory_cli.py run --provider mock 即可验证完整流水线。",
         "接入真实模型时可切换 --provider agy、--provider gemini 或 --provider openai_compat。"
       ],
       "changelog": [
+        "v0.1.1 (2026-12-17)：移除全部本机硬编码路径实现真跨平台安装（install.sh/install.ps1 自动适配路径），升级多页子应用质量门禁与 web-builder 执行权限。",
         "v0.1.0 (2026-12-16)：通过 10 轮严格压力与浏览器实测、24 项回归测试与 agy plugin validate --strict 校验。"
       ],
       "license": "闭源商业许可 · 仅授权个人评估与内部部署"

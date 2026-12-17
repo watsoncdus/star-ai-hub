@@ -23,8 +23,10 @@ jobs:
     steps:
       - name: Checkout hub repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
-      - name: Upsert dispatched project release into projects.json
+      - name: Upsert dispatched project release into projects.json & verify before commit
         env:
           PAYLOAD: ${{ toJson(github.event.client_payload) }}
         run: |
@@ -33,6 +35,8 @@ jobs:
           from pathlib import Path
 
           payload = json.loads(os.environ["PAYLOAD"])
+          if not isinstance(payload, dict) or not str(payload.get("id") or "").strip():
+              raise SystemExit("Invalid client_payload: missing non-empty 'id'")
           proj_id = str(payload["id"]).strip()
           pfile = Path("projects.json")
           data = json.loads(pfile.read_text(encoding="utf-8"))
@@ -49,14 +53,18 @@ jobs:
 
           pfile.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           subprocess.run(["python3", "scripts/sync_workspace_apps.py"], check=True)
+          subprocess.run(["python3", "tests/verify.py"], check=True)
           PY
 
       - name: Commit updated catalog
+        env:
+          PROJ_ID: ${{ github.event.client_payload.id }}
+          PROJ_VER: ${{ github.event.client_payload.version }}
         run: |
           git config user.name "Star AI Hub Bot"
           git config user.email "bot@users.noreply.github.com"
           git add projects.json catalog-data.js
-          git diff --cached --quiet || git commit -m "chore(catalog): sync ${{ github.event.client_payload.id }} ${{ github.event.client_payload.version }}"
+          git diff --cached --quiet || git commit -m "chore(catalog): sync ${PROJ_ID} ${PROJ_VER}"
           git push
 
   build-and-deploy:
@@ -67,7 +75,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout latest main
         uses: actions/checkout@v4
         with:
           ref: main

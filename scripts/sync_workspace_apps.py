@@ -15,7 +15,17 @@ PROJECTS_JSON = HUB_DIR / "projects.json"
 CATALOG_JS = HUB_DIR / "catalog-data.js"
 APPS_DIR = HUB_DIR / "apps"
 
-WEB_ASSET_FILES = ("index.html", "styles.css", "app.js")
+EXCLUDED_NAMES = {
+    ".git",
+    "tests",
+    "__pycache__",
+    ".DS_Store",
+    "SPEC.md",
+    "spec.json",
+    "README.md",
+    "BUILD_RECEIPT.json",
+    "FAILURE_REPORT.md",
+}
 
 
 def sync_apps(catalog: dict) -> list[str]:
@@ -31,18 +41,17 @@ def sync_apps(catalog: dict) -> list[str]:
             continue
         slug = parts[1]
         source_dir = WORKSPACE_ROOT / slug
-        if not source_dir.exists():
+        if not source_dir.exists() or not source_dir.is_dir():
             continue
         dest_dir = APPS_DIR / slug
-        dest_dir.mkdir(parents=True, exist_ok=True)
-        copied_any = False
-        for fname in WEB_ASSET_FILES:
-            src_file = source_dir / fname
-            if src_file.exists():
-                shutil.copy2(src_file, dest_dir / fname)
-                copied_any = True
-        if copied_any:
-            synced.append(slug)
+        if dest_dir.exists():
+            shutil.rmtree(dest_dir)
+        shutil.copytree(
+            source_dir,
+            dest_dir,
+            ignore=lambda _d, names: [n for n in names if n in EXCLUDED_NAMES],
+        )
+        synced.append(slug)
     return synced
 
 

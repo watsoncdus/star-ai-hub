@@ -19,7 +19,7 @@
         </span>
         <div class="brand-text">
           <h1>Star AI Hub</h1>
-          <p class="muted">自研 AI 软件与自动化工具分发中心</p>
+          <p class="muted brand-subtitle">自研 AI 软件与自动化工具分发中心</p>
         </div>
       </div>
       <div class="header-actions">
@@ -29,6 +29,10 @@
   </header>
 
   <main class="container workspace">
+    <noscript>
+      <div class="card status-bar error">请启用浏览器 JavaScript 以浏览和筛选 Star AI Hub 软件目录。</div>
+    </noscript>
+
     <section class="hero card">
       <div class="hero-copy">
         <span class="eyebrow">闭源发行 · 免费体验 · 多平台直链</span>
@@ -64,7 +68,7 @@
             id="search-input"
             type="text"
             aria-label="搜索软件名称、功能或标签"
-            placeholder="搜索软件名称、功能或标签（例如：JSON、番茄钟、插件、内测）..."
+            placeholder="搜索软件名称、功能或标签（例如：JSON、番茄钟、插件、语音、内测）..."
           />
         </div>
         <div class="platform-box">
@@ -79,7 +83,7 @@
           </select>
         </div>
       </div>
-      <div id="category-filters" class="pill-group" role="tablist" aria-label="按软件分类筛选"></div>
+      <div id="category-filters" class="pill-group" role="group" aria-label="按软件分类筛选"></div>
       <div id="status-bar" class="status-bar" role="status" aria-live="polite">正在加载软件目录...</div>
     </section>
 
@@ -93,7 +97,7 @@
   </main>
 
   <footer class="footer container">
-    <p><strong>Star AI Hub</strong> · 静态门户由 GitHub Pages / Cloudflare Pages 免费托管，公开展示使用说明与发行产物，核心源码受版权保护。</p>
+    <p class="footer-notice"><strong>Star AI Hub</strong> · 静态门户由 GitHub Pages / Cloudflare Pages 免费托管，公开展示使用说明与发行产物，核心源码受版权保护。</p>
   </footer>
 
   <!-- Project Detail & Download Modal -->
@@ -122,11 +126,11 @@
           </div>
           <div class="field">
             <label for="waitlist-contact">您的邮箱或微信号（必填）</label>
-            <input id="waitlist-contact" type="text" required placeholder="例如：name@example.com 或微信号" />
+            <input id="waitlist-contact" type="text" required placeholder="例如：name@company.com 或微信号" />
           </div>
           <div class="field">
             <label for="waitlist-note">使用场景或需求说明（选填）</label>
-            <textarea id="waitlist-note" rows="3" placeholder="简述您的操作系统（macOS/Windows）和期望功能..."></textarea>
+            <textarea id="waitlist-note" rows="3" placeholder="简述您的操作系统（macOS/Windows/Android/iOS）和期望功能..."></textarea>
           </div>
           <button class="btn btn-primary-full" type="submit">提交预约并生成申请信息</button>
         </form>

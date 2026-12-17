@@ -3,14 +3,15 @@
   --surface: #ffffff;
   --surface-alt: #eef2fa;
   --text: #111827;
-  --muted: #52607a;
+  --muted: #4b5873;
   --border: #dce3f0;
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --green: #059669;
-  --blue: #2563eb;
-  --purple: #7c3aed;
-  --danger: #dc2626;
+  --accent: #4338ca;
+  --btn-bg: #4338ca;
+  --btn-bg-hover: #3730a3;
+  --green: #047857;
+  --blue: #1d4ed8;
+  --purple: #6d28d9;
+  --danger: #b91c1c;
   --radius: 14px;
   --shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -22,14 +23,15 @@
   --surface: #131b31;
   --surface-alt: #1b2542;
   --text: #eef2ff;
-  --muted: #98a6c9;
+  --muted: #a3b1d1;
   --border: #283559;
-  --accent: #818cf8;
-  --accent-hover: #6366f1;
+  --accent: #a5b4fc;
+  --btn-bg: #4f46e5;
+  --btn-bg-hover: #4338ca;
   --green: #34d399;
-  --blue: #60a5fa;
-  --purple: #c084fc;
-  --danger: #f87171;
+  --blue: #93c5fd;
+  --purple: #d8b4fe;
+  --danger: #fca5a5;
   --shadow: 0 10px 32px rgba(0, 0, 0, 0.35);
 }
 
@@ -77,9 +79,13 @@ body {
 }
 
 .brand-mark {
-  color: var(--accent);
+  color: var(--btn-bg);
   display: inline-flex;
   flex-shrink: 0;
+}
+
+.brand-text {
+  min-width: 0;
 }
 
 .brand-text h1 {
@@ -204,11 +210,13 @@ textarea {
   font-family: inherit;
 }
 
-input[type="text"]:focus,
-select:focus,
-textarea:focus {
+input[type="text"]:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.btn:focus-visible,
+.pill:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 1px;
+  outline-offset: 2px;
 }
 
 .pill-group {
@@ -235,8 +243,8 @@ textarea:focus {
 }
 
 .pill.active {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
   color: #ffffff;
 }
 
@@ -247,6 +255,7 @@ textarea:focus {
   border: 1px solid var(--border);
   font-size: 0.88rem;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 
 .status-bar.ok {
@@ -257,6 +266,11 @@ textarea:focus {
 .status-bar.error {
   border-color: var(--danger);
   color: var(--danger);
+}
+
+.status-bar a {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .projects-grid {
@@ -339,17 +353,17 @@ textarea:focus {
 }
 
 .badge-live {
-  background: rgba(5, 150, 105, 0.14);
+  background: rgba(4, 120, 87, 0.12);
   color: var(--green);
 }
 
 .badge-released {
-  background: rgba(37, 99, 235, 0.14);
+  background: rgba(29, 78, 216, 0.12);
   color: var(--blue);
 }
 
 .badge-beta {
-  background: rgba(124, 58, 237, 0.14);
+  background: rgba(109, 40, 217, 0.12);
   color: var(--purple);
 }
 
@@ -397,14 +411,15 @@ textarea:focus {
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
+  max-width: 100%;
   cursor: pointer;
-  background: var(--accent);
+  background: var(--btn-bg);
   color: #ffffff;
   transition: background 0.15s ease, transform 0.08s ease;
 }
 
 .btn:hover {
-  background: var(--accent-hover);
+  background: var(--btn-bg-hover);
 }
 
 .btn:active {
@@ -444,7 +459,7 @@ textarea:focus {
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(15, 23, 42, 0.62);
+  background: rgba(15, 23, 42, 0.65);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -492,7 +507,12 @@ textarea:focus {
   gap: 18px;
 }
 
-.detail-section h3 {
+.modal-body .btn {
+  white-space: normal;
+  text-align: center;
+}
+
+.detail-section h4 {
   margin: 0 0 8px;
   font-size: 0.98rem;
 }
@@ -512,6 +532,7 @@ textarea:focus {
   padding: 12px 14px;
   display: grid;
   gap: 8px;
+  min-width: 0;
 }
 
 .download-top {
