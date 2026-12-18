@@ -160,7 +160,7 @@ window.STAR_AI_HUB_CATALOG = {
       "allowWaitlist": true,
       "waitlistLabel": "申请桌面端 / iOS 内测",
       "version": "v3.4.0",
-      "updatedAt": "2026-12-16",
+      "updatedAt": "2026-12-18",
       "icon": "VB",
       "accent": "#0284c7",
       "platforms": [
@@ -183,7 +183,7 @@ window.STAR_AI_HUB_CATALOG = {
           "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xing-voice-bridge-v3.4.0/XingVoiceBridge_v3.4.0_Android.apk",
           "mirrorUrl": "",
           "size": "5.24 MB",
-          "sha256": "0c178a101139c5e7dd5105ce60133677862d9118e6eaf5885dd86372fa662c3a"
+          "sha256": "6eebe316ae4bcf0aba5a7b48d85ae55deb75fb6dc743ecb627c86e84cee9880b"
         }
       ],
       "features": [
@@ -200,7 +200,7 @@ window.STAR_AI_HUB_CATALOG = {
         "macOS / Windows 桌面伴侣端与 iOS 原生客户端（TestFlight）目前采用闭源受邀分发，请点击「申请桌面端 / iOS 内测」获取专属安装包。"
       ],
       "changelog": [
-        "v3.4.0 (2026-12-16)：正式上线 Android 原生 V2 签名 APK（零 Google Play 依赖）、双端实时通话文字同步、手机打字直发、多电脑一键热切换、广播级音频均衡与外放增响。"
+        "v3.4.0 (2026-12-18)：正式上线 Android 原生 V2 签名 APK（零 Google Play 依赖）、双端实时通话文字同步、手机打字直发、多电脑一键热切换、广播级音频均衡与外放增响。"
       ],
       "license": "闭源商业发行 · 公开门户仅分发闭源编译客户端与使用说明，核心源码与私有中转服务完全隔离"
     },
