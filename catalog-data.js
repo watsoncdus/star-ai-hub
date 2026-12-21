@@ -92,7 +92,7 @@ window.STAR_AI_HUB_CATALOG = {
       "allowWaitlist": true,
       "waitlistLabel": "申请 Windows RTX 4090 版 / 定制支持",
       "version": "v1.0.0",
-      "updatedAt": "2026-12-17",
+      "updatedAt": "2026-12-21",
       "icon": "XB",
       "accent": "#6366f1",
       "platforms": [
@@ -112,8 +112,8 @@ window.STAR_AI_HUB_CATALOG = {
           "label": "下载 macOS 发行包 (.dmg)",
           "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xingbian-v1.0.0/XingBian-v1.0.0-macOS-arm64.dmg",
           "mirrorUrl": "",
-          "size": "166.46 MB",
-          "sha256": "fbcc38b588e28ebc483c1d464ee57bcb25cd5350948f21e3f58c4375a917fbb7"
+          "size": "166.50 MB",
+          "sha256": "0ef1855794a518d65522045db14ed7bcac7ee28cfb15c4f775c19b209db7d4b5"
         }
       ],
       "features": [
@@ -131,6 +131,7 @@ window.STAR_AI_HUB_CATALOG = {
         "Windows (NVIDIA RTX 4090 / CUDA) 独立安装包采用受邀打包分发，可点击「申请 Windows RTX 4090 版 / 定制支持」获取。"
       ],
       "changelog": [
+        "v1.0.0 (2026-12-21 加固重编译版)：完成 78 轮独立对抗与实机质检（累计修复 303 项缺陷、1,342 项回归测试全过，第 76–78 轮全三面连续 3 轮 0 Bug 达标）；强化切隐私模式即时清空视频延迟队列防原画泄露、MediaPipe 并发锁与生命周期安全、本地 HTTP/WS 防 DNS 重绑定与 nosniff 头、ONNX 外部权重走私拦截、前端全 5 域并发与失败重对齐零分裂收敛、Windows VB-Audio Cable A/B 识别及 SOLA 无缝音频拼接，并完成只读挂载实机全栈验收。",
         "v1.0.0 (2026-12-17)：首个公开发布的 macOS Apple Silicon (arm64) 独立闭源发行版（.dmg）；经 12 轮对抗质检（240 项自动化回归）与 3 轮 Apple M3 实机测试验证（Core Audio BlackHole 2ch 多进程回环、OBS 虚拟摄像头推流、真实浏览器与闭源 App 验收，并修复局部配置补丁设备保留问题）。"
       ],
       "license": "闭源专有许可 · 公开门户仅分发编译后的运行产物与安装文档，核心源代码与私有素材完全隔离保护；人像与声音功能仅限本人或知情同意场景离线使用",
