@@ -183,7 +183,7 @@ window.STAR_AI_HUB_CATALOG = {
           "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xing-voice-bridge-v3.6.0/XingVoiceBridge_v3.6.0_Android.apk",
           "mirrorUrl": "",
           "size": "5.30 MB",
-          "sha256": "9a0f6f57449ac85f31afa3661cf69902c8dba8c492a8385404ca875e87b1ac8c"
+          "sha256": "f83e84d484eae6651c936593c16bec8c49a451cdfc245e5111b4df706e74ed4f"
         }
       ],
       "features": [
