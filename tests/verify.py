@@ -227,6 +227,9 @@ def main() -> int:
     if workflow_live.read_text(encoding="utf-8").strip() != workflow_template.read_text(encoding="utf-8").strip():
         print("FAIL: .github/workflows/deploy-pages.yml differs from scripts/deploy-pages.workflow.yml")
         return 1
+    if "needs.build.result == 'success'" not in workflow_live.read_text(encoding="utf-8"):
+        print("FAIL: deploy job missing explicit if: always() && needs.build.result == 'success' guard")
+        return 1
 
     if len(styles_css.strip()) < 500 or len(app_js.strip()) < 500:
         print("FAIL: styles.css or app.js unexpectedly short")
