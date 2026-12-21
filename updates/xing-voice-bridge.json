@@ -1,9 +1,9 @@
 {
   "id": "xing-voice-bridge",
   "name": "星八客实时语音桥 (XingVoiceBridge)",
-  "version": "v3.4.0",
+  "version": "v3.6.0",
   "status": "released",
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-22",
   "downloadablePlatforms": [
     "Android"
   ],
@@ -16,14 +16,14 @@
     {
       "platform": "Android 8.0+ (独立 APK · 免 Google Play)",
       "label": "下载 Android 原生客户端 (.apk)",
-      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xing-voice-bridge-v3.4.0/XingVoiceBridge_v3.4.0_Android.apk",
+      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xing-voice-bridge-v3.6.0/XingVoiceBridge_v3.6.0_Android.apk",
       "mirrorUrl": "",
-      "size": "5.24 MB",
-      "sha256": "6eebe316ae4bcf0aba5a7b48d85ae55deb75fb6dc743ecb627c86e84cee9880b"
+      "size": "5.30 MB",
+      "sha256": "f83e84d484eae6651c936593c16bec8c49a451cdfc245e5111b4df706e74ed4f"
     }
   ],
   "changelog": [
-    "v3.4.0 (2026-12-18)：正式上线 Android 原生 V2 签名 APK（零 Google Play 依赖）、双端实时通话文字同步、手机打字直发、多电脑一键热切换、广播级音频均衡与外放增响。"
+    "v3.6.0 (2026-12-22)：正式上线 Android 原生 V2 签名 APK（零 Google Play 依赖）、双端实时通话文字同步、手机打字直发、多电脑一键热切换、广播级音频均衡与外放增响。"
   ],
   "detailUrl": "https://watsoncdus.github.io/star-ai-hub/?app=xing-voice-bridge"
 }
