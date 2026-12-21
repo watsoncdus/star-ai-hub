@@ -1,0 +1,18 @@
+{
+  "name": "Star AI Hub",
+  "tagline": "精选自研 AI 软件与自动化工具中心 · 免费下载 · 在线即用 · 内测抢先体验",
+  "author": "Star Studio",
+  "licenseNotice": "本门户展示软件均为原创发行产物。公开页面仅提供使用说明、在线工具与编译安装包分发，核心源码受版权保护。",
+  "contactUrl": "https://github.com/watsoncdus/star-ai-hub/issues",
+  "baseUrl": "https://watsoncdus.github.io/star-ai-hub/",
+  "leadCapture": {
+    "webhookUrl": "",
+    "contactEmail": "",
+    "githubIssueNewUrl": "https://github.com/watsoncdus/star-ai-hub/issues/new",
+    "wechatHint": "纯静态门户不会自动上传隐私；可点击复制申请单发给开发者微信，或通过上方公开反馈通道提交。"
+  },
+  "analytics": {
+    "provider": "",
+    "token": ""
+  }
+}

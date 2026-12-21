@@ -1,0 +1,16 @@
+{
+  "id": "xing-unified-console",
+  "name": "星八客 · 多平台矩阵统一指挥台 (Xing Unified Console)",
+  "version": "v6.0.44",
+  "status": "beta-waitlist",
+  "updatedAt": "2026-12-17",
+  "downloadablePlatforms": [],
+  "waitlistPlatforms": [
+    "Windows"
+  ],
+  "downloads": [],
+  "changelog": [
+    "v6.0.44 (2026-12-17)：支持星图/星说/星圈统一调度、防焦点丢失 AI 拟稿编辑器、严格匹配资料包钩子引擎、闲时互加守护进程及内置 scrcpy/ADB 运行时，采用闭源受邀制面向企业与种子用户分发。"
+  ],
+  "detailUrl": "https://watsoncdus.github.io/star-ai-hub/?app=xing-unified-console"
+}

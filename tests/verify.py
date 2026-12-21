@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import List, Set, Tuple
@@ -64,26 +65,20 @@ def main() -> int:
         print(f"FAIL: duplicate HTML IDs in index.html: {sorted(parser.duplicates)}")
         return 1
 
-    missing_ids = [
-        dom_id
-        for dom_id in spec.get("required_dom_ids", [])
-        if dom_id not in parser.ids
-    ]
+    missing_ids = [d for d in spec.get("required_dom_ids", []) if d not in parser.ids]
     if missing_ids:
         print(f"FAIL: missing required DOM IDs: {missing_ids}")
         return 1
 
     no_comments = re.sub(r"/\*.*?\*/", "", app_js, flags=re.DOTALL)
     no_comments = re.sub(r"(?m)(^|[^:\\])//.*$", r"\1", no_comments)
-    queried_ids = set(
-        re.findall(r"""getElementById\(\s*["'`]([A-Za-z_][\w-]*)["'`]\s*\)""", no_comments)
-    )
+    queried_ids = set(re.findall(r"""getElementById\(\s*["'`]([A-Za-z_][\w-]*)["'`]\s*\)""", no_comments))
     missing_from_html = sorted(queried_ids - parser.ids)
     if missing_from_html:
         print(f"FAIL: app.js references DOM IDs absent in index.html: {missing_from_html}")
         return 1
 
-    # 2. Catalog placeholder & schema & URL safety validation
+    # 2. Catalog placeholder, schema, URL safety & visual asset validation
     for marker in FORBIDDEN_CATALOG_MARKERS:
         if marker in raw_projects_text:
             print(f"FAIL: forbidden placeholder marker '{marker}' found in projects.json")
@@ -96,6 +91,7 @@ def main() -> int:
 
     seen_ids = set()
     valid_statuses = {"web-live", "released", "beta-waitlist"}
+    valid_tiers = {"flagship", "labs", "roadmap"}
     for idx, proj in enumerate(projects):
         if not isinstance(proj, dict):
             print(f"FAIL: project at index {idx} is not an object")
@@ -109,10 +105,13 @@ def main() -> int:
             if not isinstance(proj.get(req_str), str) or not proj[req_str].strip():
                 print(f"FAIL: project '{pid}' missing non-empty string field '{req_str}'")
                 return 1
+        if "tier" in proj and proj["tier"] not in valid_tiers:
+            print(f"FAIL: project '{pid}' has invalid tier '{proj['tier']}'")
+            return 1
         if "accent" in proj and proj["accent"] and not HEX_COLOR_RE.match(str(proj["accent"])):
             print(f"FAIL: project '{pid}' has invalid hex accent '{proj['accent']}'")
             return 1
-        for list_field in ("platforms", "tags", "features", "installSteps", "changelog"):
+        for list_field in ("platforms", "downloadablePlatforms", "waitlistPlatforms", "tags", "features", "installSteps", "changelog", "screenshots"):
             if list_field in proj and not isinstance(proj[list_field], list):
                 print(f"FAIL: project '{pid}' field '{list_field}' must be a list")
                 return 1
@@ -120,11 +119,28 @@ def main() -> int:
             print(f"FAIL: project '{pid}' must declare at least one platform")
             return 1
 
+        cover = str(proj.get("coverImage") or "").strip()
+        if cover:
+            if not _is_safe_url(cover):
+                print(f"FAIL: unsafe coverImage '{cover}' for '{pid}'")
+                return 1
+            if not cover.startswith(("http://", "https://")) and not (root / cover).exists():
+                print(f"FAIL: coverImage '{cover}' missing on disk for '{pid}'")
+                return 1
+        for shot in proj.get("screenshots") or []:
+            if isinstance(shot, dict) and shot.get("src"):
+                ssrc = str(shot["src"]).strip()
+                if not _is_safe_url(ssrc):
+                    print(f"FAIL: unsafe screenshot src '{ssrc}' for '{pid}'")
+                    return 1
+                if not ssrc.startswith(("http://", "https://")) and not (root / ssrc).exists():
+                    print(f"FAIL: screenshot '{ssrc}' missing on disk for '{pid}'")
+                    return 1
+
         status = proj.get("status")
         if status not in valid_statuses:
             print(f"FAIL: invalid status '{status}' for project '{pid}'")
             return 1
-
         live_url = str(proj.get("liveUrl") or "").strip()
         if status == "web-live" and not live_url:
             print(f"FAIL: web-live project '{pid}' must define liveUrl")
@@ -161,7 +177,18 @@ def main() -> int:
                 print(f"FAIL: invalid sha256 '{sha}' in '{pid}'")
                 return 1
 
-    # 3. Verify catalog-data.js strictly matches projects.json (catches stale offline fallback!)
+    # 3. Verify catalog/projects/*.json matches projects.json (when catalog/ exists)
+    cat_site = root / "catalog" / "site.json"
+    cat_projs = root / "catalog" / "projects"
+    if cat_site.exists() and cat_projs.exists():
+        merged_site = json.loads(cat_site.read_text(encoding="utf-8"))
+        merged_items = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(cat_projs.glob("*.json"))]
+        merged_items.sort(key=lambda x: (int(x.get("order", 999)) if isinstance(x.get("order"), int) else 999, str(x.get("id", ""))))
+        if {"site": merged_site, "projects": merged_items} != catalog:
+            print("FAIL: catalog/ is out of sync with projects.json; run scripts/sync_workspace_apps.py")
+            return 1
+
+    # 4. Verify catalog-data.js strictly matches projects.json
     catalog_js_path = root / "catalog-data.js"
     if not catalog_js_path.exists():
         print("FAIL: catalog-data.js missing; run scripts/sync_workspace_apps.py")
@@ -170,22 +197,35 @@ def main() -> int:
     if "STAR_AI_HUB_CATALOG" not in cat_js_text:
         print("FAIL: catalog-data.js missing STAR_AI_HUB_CATALOG binding")
         return 1
-    try:
-        j_start = cat_js_text.index("{")
-        j_end = cat_js_text.rindex("}") + 1
-        parsed_fallback = json.loads(cat_js_text[j_start:j_end])
-    except Exception as exc:
-        print(f"FAIL: could not parse JSON payload from catalog-data.js: {exc}")
-        return 1
+    parsed_fallback = json.loads(cat_js_text[cat_js_text.index("{") : cat_js_text.rindex("}") + 1])
     if parsed_fallback != catalog:
         print("FAIL: catalog-data.js is out of sync with projects.json; run scripts/sync_workspace_apps.py")
         return 1
 
-    # 4. Verify workflow file exists
+    # 5. Verify assets, Atom feed.xml, and updates/<id>.json manifests
+    if not (root / "assets" / "favicon.svg").exists() or not (root / "assets" / "og-cover.svg").exists():
+        print("FAIL: missing assets/favicon.svg or assets/og-cover.svg")
+        return 1
+    feed_path = root / "feed.xml"
+    if not feed_path.exists():
+        print("FAIL: feed.xml missing; run scripts/sync_workspace_apps.py")
+        return 1
+    ET.fromstring(feed_path.read_text(encoding="utf-8"))
+    for pid in seen_ids:
+        upd_file = root / "updates" / f"{pid}.json"
+        if not upd_file.exists():
+            print(f"FAIL: missing update manifest updates/{pid}.json")
+            return 1
+        json.loads(upd_file.read_text(encoding="utf-8"))
+
+    # 6. Verify workflow files exist and stay synchronized
     workflow_live = root / ".github" / "workflows" / "deploy-pages.yml"
     workflow_template = root / "scripts" / "deploy-pages.workflow.yml"
-    if not workflow_live.exists() and not workflow_template.exists():
-        print("FAIL: missing deploy-pages workflow file")
+    if not workflow_live.exists() or not workflow_template.exists():
+        print("FAIL: missing deploy-pages workflow file(s)")
+        return 1
+    if workflow_live.read_text(encoding="utf-8").strip() != workflow_template.read_text(encoding="utf-8").strip():
+        print("FAIL: .github/workflows/deploy-pages.yml differs from scripts/deploy-pages.workflow.yml")
         return 1
 
     if len(styles_css.strip()) < 500 or len(app_js.strip()) < 500:
@@ -194,7 +234,7 @@ def main() -> int:
 
     print(
         f"PASS: Star AI Hub verified ({len(spec['required_dom_ids'])} DOM contracts, "
-        f"{len(projects)} catalog projects, offline parity & URL safety OK)"
+        f"{len(projects)} catalog projects, assets/feeds/CI parity & URL safety OK)"
     )
     return 0
 

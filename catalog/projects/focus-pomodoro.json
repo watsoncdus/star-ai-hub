@@ -1,0 +1,46 @@
+{
+  "id": "focus-pomodoro",
+  "name": "番茄钟与专注任务计时器",
+  "shortDesc": "清爽无广告的 25/5/15 分钟专注倒计时、本地待办任务清单与今日番茄统计。",
+  "category": "Web 工具",
+  "status": "web-live",
+  "version": "v1.0.0",
+  "updatedAt": "2026-12-16",
+  "icon": "25",
+  "accent": "#e11d48",
+  "platforms": [
+    "Web"
+  ],
+  "tags": [
+    "效率工具",
+    "本地持久化",
+    "免登录"
+  ],
+  "liveUrl": "apps/focus-pomodoro/index.html",
+  "downloads": [],
+  "features": [
+    "专注 25 分钟 / 短休 5 分钟 / 长休 15 分钟一键切换",
+    "待办任务回车即添、点击勾选完成、刷新页面不丢失（localStorage 容错存储）",
+    "自动累计今日完成番茄数，极简界面零打扰"
+  ],
+  "installSteps": [
+    "点击「在线体验」直接开始专注计时，支持桌面端与手机浏览器自适应。"
+  ],
+  "changelog": [
+    "v1.0.0 (2026-12-16)：支持回车快速建任务、模式状态高亮与本地持久化。"
+  ],
+  "license": "免费使用",
+  "order": 70,
+  "tier": "labs",
+  "downloadablePlatforms": [
+    "Web"
+  ],
+  "waitlistPlatforms": [],
+  "coverImage": "assets/previews/focus-pomodoro.png",
+  "screenshots": [
+    {
+      "src": "assets/previews/focus-pomodoro.png",
+      "caption": "实时网页工具截图"
+    }
+  ]
+}

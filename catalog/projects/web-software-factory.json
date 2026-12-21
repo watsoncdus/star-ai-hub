@@ -1,0 +1,65 @@
+{
+  "id": "web-software-factory",
+  "name": "Web Software Factory 自动化流水线插件",
+  "shortDesc": "面向 Antigravity 的端到端批量建站引擎：4 套母版模板、需求完整度评分、7 层质量门禁（含 Playwright 真浏览器校验）、自愈 Diff、增量迭代与一键发布。",
+  "category": "AI 插件",
+  "status": "released",
+  "version": "v0.2.0",
+  "updatedAt": "2026-12-22",
+  "icon": "AI",
+  "accent": "#4f46e5",
+  "platforms": [
+    "macOS",
+    "Windows",
+    "Linux"
+  ],
+  "tags": [
+    "Antigravity 插件",
+    "4 套母版模板",
+    "7 层真浏览器门禁"
+  ],
+  "liveUrl": "",
+  "downloads": [
+    {
+      "platform": "macOS / Linux / Windows (Python 3.9+ 通用发行包)",
+      "label": "下载跨平台发行包 (.zip)",
+      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/v0.2.0/web-software-factory-v0.2.0.zip",
+      "mirrorUrl": "",
+      "size": "100 KB",
+      "sha256": "8e5efb172bfbafdb20f814bea8753a73ba5368e538d23bc74ffc62322281313d"
+    }
+  ],
+  "features": [
+    "内置 4 套高质量母版模板：static-web-tool（单页工具）、marketing-landing（营销落地页）、dashboard-app（数据看板 + CSV）、fullstack-mini（Python SQLite API + 离线前端）",
+    "7 层确定性质量门禁：文件契约、HTML/SEO、JS/CSS 与 DOM ID 交叉检查、Node 语法、Spec 契约、HTTP 冒烟、测试脚本与 Playwright 真浏览器桌面/手机溢出及报错检测",
+    "需求完整度评估（intake）与 Webhook 归一化入队，自愈 Diff 追踪、Token/费用监控与 --max-budget 成本熔断",
+    "本地交互式控制台（preview）、保留 Git 历史的增量迭代（iterate）与一键同步 Star AI Hub（publish）"
+  ],
+  "installSteps": [
+    "点击上方「下载跨平台发行包 (.zip)」下载 web-software-factory-v0.2.0.zip 并解压到任意目录（支持含空格/中文路径）。",
+    "macOS 可双击 install.command 或在终端运行 ./install.sh；Linux 运行 ./install.sh；Windows 双击 install.bat（自动绕过 PowerShell ExecutionPolicy）。",
+    "安装脚本会自动执行 python3 factory_cli.py doctor 检查环境，卸载只需运行 uninstall.sh 或 uninstall.ps1。",
+    "进入解压后的 engine 目录运行 python3 factory_cli.py init && python3 factory_cli.py run --provider mock 即可验证完整流水线与 7 层浏览器门禁。"
+  ],
+  "changelog": [
+    "v0.2.0 (2026-12-22)：升级至 4 套母版模板、Layer 7 Playwright 真浏览器运行时门禁、intake 需求评估/Webhook 入队、成本预算护栏、自愈 Diff、增量迭代、交互控制台、doctor 自检与双击安装/卸载脚本。",
+    "v0.1.1 (2026-12-17)：移除全部本机硬编码路径实现真跨平台安装，升级多页子应用质量门禁与路径安全校验。",
+    "v0.1.0 (2026-12-16)：首个稳定版本，通过 10 轮压力与浏览器实测。"
+  ],
+  "license": "闭源商业许可 · 仅授权个人评估与内部部署",
+  "order": 50,
+  "tier": "flagship",
+  "downloadablePlatforms": [
+    "macOS",
+    "Windows",
+    "Linux"
+  ],
+  "waitlistPlatforms": [],
+  "coverImage": "assets/previews/web-software-factory.svg",
+  "screenshots": [
+    {
+      "src": "assets/previews/web-software-factory.svg",
+      "caption": "产品能力与架构预览示意图"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "compound-calc",
+  "name": "个人复利与定投收益计算器",
+  "version": "v1.0.0",
+  "status": "web-live",
+  "updatedAt": "2026-12-16",
+  "downloadablePlatforms": [
+    "Web"
+  ],
+  "waitlistPlatforms": [],
+  "downloads": [],
+  "changelog": [
+    "v1.0.0 (2026-12-16)：上线移动端自适应 SVG 柱状图与带 BOM 的 CSV 导出。"
+  ],
+  "detailUrl": "https://watsoncdus.github.io/star-ai-hub/?app=compound-calc"
+}

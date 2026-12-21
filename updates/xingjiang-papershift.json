@@ -1,0 +1,25 @@
+{
+  "id": "xingjiang-papershift",
+  "name": "星降 AI · 英文学术论文非对称回译降 AI 工作台 (PaperShift Workbench)",
+  "version": "v1.0.0",
+  "status": "released",
+  "updatedAt": "2026-12-17",
+  "downloadablePlatforms": [
+    "Windows"
+  ],
+  "waitlistPlatforms": [],
+  "downloads": [
+    {
+      "platform": "Windows 10 / 11 (64 位 · 免 Python / 免 Node 独立编译包)",
+      "label": "下载 Windows 发行包 (.zip)",
+      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xingjiang-papershift-v1.0.0/PaperShiftWorkbench-v1.0.0-win64.zip",
+      "mirrorUrl": "",
+      "size": "20.06 MB",
+      "sha256": "c48ca321fe62fe167f142dc98dc7eff6561a105a2291ee810010eb66ab98bbf3"
+    }
+  ],
+  "changelog": [
+    "v1.0.0 (2026-12-17)：首个公开发布的 Windows 64 位前后端一体化闭源编译发行版（免 Python / 免 Node.js）；集成文本与 .docx 四步保格式流水线、Turnitin 反对称去排比规则、嵌套公式与代码块保护、五维译后审查评分卡与抽取式字数校准面板。"
+  ],
+  "detailUrl": "https://watsoncdus.github.io/star-ai-hub/?app=xingjiang-papershift"
+}

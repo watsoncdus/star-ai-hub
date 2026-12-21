@@ -1,0 +1,29 @@
+{
+  "id": "web-software-factory",
+  "name": "Web Software Factory 自动化流水线插件",
+  "version": "v0.2.0",
+  "status": "released",
+  "updatedAt": "2026-12-22",
+  "downloadablePlatforms": [
+    "macOS",
+    "Windows",
+    "Linux"
+  ],
+  "waitlistPlatforms": [],
+  "downloads": [
+    {
+      "platform": "macOS / Linux / Windows (Python 3.9+ 通用发行包)",
+      "label": "下载跨平台发行包 (.zip)",
+      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/v0.2.0/web-software-factory-v0.2.0.zip",
+      "mirrorUrl": "",
+      "size": "100 KB",
+      "sha256": "8e5efb172bfbafdb20f814bea8753a73ba5368e538d23bc74ffc62322281313d"
+    }
+  ],
+  "changelog": [
+    "v0.2.0 (2026-12-22)：升级至 4 套母版模板、Layer 7 Playwright 真浏览器运行时门禁、intake 需求评估/Webhook 入队、成本预算护栏、自愈 Diff、增量迭代、交互控制台、doctor 自检与双击安装/卸载脚本。",
+    "v0.1.1 (2026-12-17)：移除全部本机硬编码路径实现真跨平台安装，升级多页子应用质量门禁与路径安全校验。",
+    "v0.1.0 (2026-12-16)：首个稳定版本，通过 10 轮压力与浏览器实测。"
+  ],
+  "detailUrl": "https://watsoncdus.github.io/star-ai-hub/?app=web-software-factory"
+}

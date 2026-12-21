@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://watsoncdus.github.io/star-ai-hub/feed.xml</id>
+  <title>Star AI Hub — 产品更新订阅</title>
+  <link href="https://watsoncdus.github.io/star-ai-hub/" />
+  <link rel="self" href="https://watsoncdus.github.io/star-ai-hub/feed.xml" />
+  <updated>2026-12-22T00:00:00Z</updated>
+  <entry>
+    <id>https://watsoncdus.github.io/star-ai-hub/?app=xingjiang-papershift&amp;v=v1.0.0</id>
+    <title>星降 AI · 英文学术论文非对称回译降 AI 工作台 (PaperShift Workbench) v1.0.0</title>
+    <link href="https://watsoncdus.github.io/star-ai-hub/?app=xingjiang-papershift" />
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>去程大模型拆解长难句为直白中文、回程本地纯传统 NMT（OPUS-MT / NLLB）打散统计指纹的英文学术论文保格式降 AI 与五维审查工作台，内置四大代码级硬红线。</summary>
+  </entry>
+  <entry>
+    <id>https://watsoncdus.github.io/star-ai-hub/?app=xingbian&amp;v=v1.0.0</id>
+    <title>星变 · 实时 AI 变声与防穿帮视觉控制台 (XingBian) v1.0.0</title>
+    <link href="https://watsoncdus.github.io/star-ai-hub/?app=xingbian" />
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>纯本地离线的实时 AI 变声与防穿帮四模式虚拟摄像头控制台，无缝路由至腾讯会议 / Zoom，支持外挂 RVC v2 / Seed-VC / FasterLivePortrait ONNX 模型与动态主从音画对齐。</summary>
+  </entry>
+  <entry>
+    <id>https://watsoncdus.github.io/star-ai-hub/?app=xing-unified-console&amp;v=v6.0.44</id>
+    <title>星八客 · 多平台矩阵统一指挥台 (Xing Unified Console) v6.0.44</title>
+    <link href="https://watsoncdus.github.io/star-ai-hub/?app=xing-unified-console" />
+    <updated>2026-12-17T00:00:00Z</updated>
+    <summary>面向多设备与多平台运营的一体化 Windows 桌面指挥台，集成星图定时发布、星说智能互动、星圈私域协同、实时未读聚合、可视化多机投屏与多级权限工作台。</summary>
+  </entry>
+  <entry>
+    <id>https://watsoncdus.github.io/star-ai-hub/?app=xing-voice-bridge&amp;v=v3.4.0</id>
+    <title>星八客实时语音桥 (XingVoiceBridge) v3.4.0</title>
+    <link href="https://watsoncdus.github.io/star-ai-hub/?app=xing-voice-bridge" />
+    <updated>2026-12-18T00:00:00Z</updated>
+    <summary>手机与电脑 AI 语音助手（Antigravity）之间的低延迟双向 24kHz PCM 语音桥，支持双端实时对话文字同步、多电脑一键热切换、锁屏保活与硬件级外放增响。</summary>
+  </entry>
+  <entry>
+    <id>https://watsoncdus.github.io/star-ai-hub/?app=web-software-factory&amp;v=v0.2.0</id>
+    <title>Web Software Factory 自动化流水线插件 v0.2.0</title>
+    <link href="https://watsoncdus.github.io/star-ai-hub/?app=web-software-factory" />
+    <updated>2026-12-22T00:00:00Z</updated>
+    <summary>面向 Antigravity 的端到端批量建站引擎：4 套母版模板、需求完整度评分、7 层质量门禁（含 Playwright 真浏览器校验）、自愈 Diff、增量迭代与一键发布。</summary>
+  </entry>
+  <entry>
+    <id>https://watsoncdus.github.io/star-ai-hub/?app=json-toolkit&amp;v=v1.0.0</id>
+    <title>JSON 格式化与对比工具 v1.0.0</title>
+    <link href="https://watsoncdus.github.io/star-ai-hub/?app=json-toolkit" />
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>本地离线 JSON 美化、按 Key 排序、一键压缩与双栏字段级 Diff 对比。</summary>
+  </entry>
+  <entry>
+    <id>https://watsoncdus.github.io/star-ai-hub/?app=focus-pomodoro&amp;v=v1.0.0</id>
+    <title>番茄钟与专注任务计时器 v1.0.0</title>
+    <link href="https://watsoncdus.github.io/star-ai-hub/?app=focus-pomodoro" />
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>清爽无广告的 25/5/15 分钟专注倒计时、本地待办任务清单与今日番茄统计。</summary>
+  </entry>
+  <entry>
+    <id>https://watsoncdus.github.io/star-ai-hub/?app=compound-calc&amp;v=v1.0.0</id>
+    <title>个人复利与定投收益计算器 v1.0.0</title>
+    <link href="https://watsoncdus.github.io/star-ai-hub/?app=compound-calc" />
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>实时测算本金、月定投、年化收益率与逐年资产增长柱状图，支持 Excel 兼容 CSV 导出。</summary>
+  </entry>
+  <entry>
+    <id>https://watsoncdus.github.io/star-ai-hub/?app=star-desktop-assistant&amp;v=Preview</id>
+    <title>Star 桌面自动化工作台（概念前瞻） Preview</title>
+    <link href="https://watsoncdus.github.io/star-ai-hub/?app=star-desktop-assistant" />
+    <updated>2026-12-16T00:00:00Z</updated>
+    <summary>跨设备同步客户需求、一键打包并自动分发到 Star AI Hub 的桌面客户端，正在封闭内测中。</summary>
+  </entry>
+</feed>

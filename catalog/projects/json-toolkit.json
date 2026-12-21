@@ -1,0 +1,48 @@
+{
+  "id": "json-toolkit",
+  "name": "JSON 格式化与对比工具",
+  "shortDesc": "本地离线 JSON 美化、按 Key 排序、一键压缩与双栏字段级 Diff 对比。",
+  "category": "Web 工具",
+  "status": "web-live",
+  "version": "v1.0.0",
+  "updatedAt": "2026-12-16",
+  "icon": "{}",
+  "accent": "#2563eb",
+  "platforms": [
+    "Web"
+  ],
+  "tags": [
+    "离线可用",
+    "开发者工具",
+    "零上传隐私安全"
+  ],
+  "liveUrl": "apps/json-toolkit/index.html",
+  "downloads": [],
+  "features": [
+    "一键美化并按字母自动排序所有 Key，方便人工阅读与代码评审",
+    "支持单行压缩与实时 JSON 语法错误定位",
+    "支持左右双栏嵌套对象与原始值 Diff 差异分析",
+    "纯本地浏览器计算，数据绝不上传云端，支持深浅色主题切换"
+  ],
+  "installSteps": [
+    "点击「在线体验」直接在浏览器中打开，无需安装任何软件。",
+    "也可以通过浏览器「添加到主屏幕 / 安装应用」离线常驻使用。"
+  ],
+  "changelog": [
+    "v1.0.0 (2026-12-16)：首个稳定版本，支持原始值 Diff、排序美化与深色模式。"
+  ],
+  "license": "免费使用 · 仅分发前端运行产物",
+  "order": 60,
+  "tier": "labs",
+  "downloadablePlatforms": [
+    "Web"
+  ],
+  "waitlistPlatforms": [],
+  "coverImage": "assets/previews/json-toolkit.png",
+  "screenshots": [
+    {
+      "src": "assets/previews/json-toolkit.png",
+      "caption": "实时网页工具截图"
+    }
+  ]
+}

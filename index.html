@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Star AI Hub — 自研软件项目展示、使用说明、在线工具体验与安装包免费分发门户。" />
+  <meta name="description" content="Star AI Hub — 原创 AI 软件展示、真实截图预览、多平台安全校验分发与在线工具门户。" />
+  <meta property="og:title" content="Star AI Hub — 原创 AI 软件与自动化工具中心" />
+  <meta property="og:description" content="聚合展示旗舰 AI 桌面软件、实时语音工具、自动化建站引擎与在线样板工具，提供完整功能说明与 SHA256 安全分发。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://watsoncdus.github.io/star-ai-hub/" />
+  <meta property="og:image" content="https://watsoncdus.github.io/star-ai-hub/assets/og-cover.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Star AI Hub — 原创 AI 软件与自动化工具中心" />
+  <meta name="twitter:description" content="免费体验原创 AI 桌面软件、在线工具与自动化流水线插件。" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="alternate" type="application/atom+xml" title="Star AI Hub 产品更新订阅" href="feed.xml" />
   <title>Star AI Hub — 软件项目展示与下载门户</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -23,6 +33,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <a class="btn btn-ghost" href="feed.xml" target="_blank" rel="noopener noreferrer">RSS 订阅</a>
         <button id="theme-toggle" class="btn btn-ghost" type="button" aria-pressed="false">切换深色</button>
       </div>
     </div>
@@ -35,29 +46,29 @@
 
     <section class="hero card">
       <div class="hero-copy">
-        <span class="eyebrow">闭源发行 · 免费体验 · 多平台直链</span>
-        <h2>发现、安装并即刻体验 Star AI Hub 全部软件产品</h2>
+        <span class="eyebrow">原创发行 · 隐私优先 · SHA256 校验分发</span>
+        <h2>发现、验证并即刻体验 Star AI Hub 全部软件产品</h2>
         <p class="hero-desc">
-          聚合展示 Web 在线工具、桌面客户端、AI 自动化插件与内测前瞻项目。每个项目均提供完整功能说明、安装指南与安全分发渠道，源码私有托管、产物开箱即用。
+          聚合展示旗舰 AI 桌面客户端、实时语音与音视频工具、Web Software Factory 自动化引擎及在线样板工具。清晰标注每个平台的公开下载与内测状态，零夸大、零套路。
         </p>
       </div>
-      <div class="stats-grid" aria-label="门户统计概览">
-        <div class="stat-tile">
-          <span class="stat-label">收录软件</span>
+      <div class="stats-grid" role="group" aria-label="按状态快速筛选">
+        <button class="stat-tile active" type="button" data-status-filter="all" aria-pressed="true">
+          <span class="stat-label">全部收录</span>
           <strong id="stat-total" class="stat-value">0</strong>
-        </div>
-        <div class="stat-tile">
-          <span class="stat-label">在线即用</span>
-          <strong id="stat-live" class="stat-value stat-accent-green">0</strong>
-        </div>
-        <div class="stat-tile">
+        </button>
+        <button class="stat-tile" type="button" data-status-filter="released" aria-pressed="false">
           <span class="stat-label">开放下载</span>
           <strong id="stat-download" class="stat-value stat-accent-blue">0</strong>
-        </div>
-        <div class="stat-tile">
+        </button>
+        <button class="stat-tile" type="button" data-status-filter="web-live" aria-pressed="false">
+          <span class="stat-label">在线即用</span>
+          <strong id="stat-live" class="stat-value stat-accent-green">0</strong>
+        </button>
+        <button class="stat-tile" type="button" data-status-filter="beta-waitlist" aria-pressed="false">
           <span class="stat-label">内测前瞻</span>
           <strong id="stat-beta" class="stat-value stat-accent-purple">0</strong>
-        </div>
+        </button>
       </div>
     </section>
 
@@ -67,11 +78,12 @@
           <input
             id="search-input"
             type="text"
-            aria-label="搜索软件名称、功能或标签"
-            placeholder="搜索软件名称、功能或标签（例如：JSON、番茄钟、插件、语音、内测）..."
+            aria-label="搜索产品名称、平台或能力"
+            placeholder="搜索产品名称、平台或能力（例如：论文降 AI、变声、语音桥、插件、Windows）..."
           />
+          <button id="search-clear" class="search-clear" type="button" aria-label="清空搜索词" hidden>×</button>
         </div>
-        <div class="platform-box">
+        <div class="control-box">
           <select id="platform-filter" aria-label="按运行平台筛选">
             <option value="all">全部平台</option>
             <option value="Web">Web 浏览器</option>
@@ -82,46 +94,75 @@
             <option value="Android">Android</option>
           </select>
         </div>
+        <div class="control-box">
+          <select id="sort-select" aria-label="排序方式">
+            <option value="recommended">推荐顺序</option>
+            <option value="updated">最新更新</option>
+            <option value="name">按名称</option>
+          </select>
+        </div>
       </div>
+      <div id="os-detect-bar" class="os-detect-bar" hidden></div>
       <div id="category-filters" class="pill-group" role="group" aria-label="按软件分类筛选"></div>
-      <div id="status-bar" class="status-bar" role="status" aria-live="polite">正在加载软件目录...</div>
+      <div class="meta-bar">
+        <span id="result-count" class="muted">正在加载软件目录...</span>
+      </div>
+      <div id="status-bar" class="status-bar" role="status" aria-live="polite" hidden></div>
     </section>
 
     <section aria-label="软件项目列表">
-      <div id="projects-grid" class="projects-grid"></div>
+      <div id="projects-container" class="projects-container"></div>
       <div id="empty-state" class="card empty-state" hidden>
         <h3>没有找到匹配的软件项目</h3>
-        <p class="muted">请尝试更换关键词，或切换为「全部分类 / 全部平台」。</p>
+        <p class="muted">请尝试更换关键词，或重置当前筛选条件。</p>
+        <button id="reset-filters-btn" class="btn" type="button">一键重置全部筛选</button>
       </div>
     </section>
   </main>
 
   <footer class="footer container">
-    <p class="footer-notice"><strong>Star AI Hub</strong> · 静态门户由 GitHub Pages / Cloudflare Pages 免费托管，公开展示使用说明与发行产物，核心源码受版权保护。</p>
+    <p class="footer-notice"><strong>Star AI Hub</strong> · 静态门户由 GitHub Pages 托管，公开展示使用说明、预览与发行产物，核心源码受版权保护。</p>
   </footer>
 
   <!-- Project Detail & Download Modal -->
   <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="软件详情与下载说明" hidden>
     <div class="modal-sheet">
       <div class="modal-head">
-        <h2>软件详情与安装说明</h2>
-        <button id="detail-close" class="btn btn-ghost" type="button" aria-label="关闭详情弹窗">关闭 ✕</button>
+        <h2>软件详情与安全下载</h2>
+        <div class="modal-head-actions">
+          <button id="detail-copy-link" class="btn btn-ghost" type="button">复制直链</button>
+          <button id="detail-close" class="btn btn-ghost" type="button" aria-label="关闭详情弹窗">关闭 ✕</button>
+        </div>
       </div>
       <div id="detail-body" class="modal-body"></div>
     </div>
   </div>
 
-  <!-- Beta Waitlist Modal -->
-  <div id="waitlist-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="申请内测资格" hidden>
+  <!-- Screenshot Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="预览图放大查看" hidden>
+    <div class="modal-sheet lightbox-sheet">
+      <div class="modal-head">
+        <h2 id="lightbox-caption">预览大图</h2>
+        <button id="lightbox-close" class="btn btn-ghost" type="button" aria-label="关闭大图预览">关闭 ✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lightbox-img" alt="产品预览大图" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Honest Waitlist / Support Modal -->
+  <div id="waitlist-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="获取内测资格或定制支持" hidden>
     <div class="modal-sheet modal-sheet-sm">
       <div class="modal-head">
-        <h2>申请内测 / 商务预览</h2>
+        <h2>获取内测资格 / 定制支持</h2>
         <button id="waitlist-close" class="btn btn-ghost" type="button" aria-label="关闭预约弹窗">关闭 ✕</button>
       </div>
       <div class="modal-body">
+        <p class="muted privacy-note">说明：本门户为纯静态站点，不会在后台暗中采集您的隐私。提交后将为您生成标准申请单，供一键发送或复制。</p>
         <form id="waitlist-form" class="waitlist-form">
           <div class="field">
-            <label for="waitlist-project">预约项目</label>
+            <label for="waitlist-project">申请项目</label>
             <input id="waitlist-project" type="text" readonly />
           </div>
           <div class="field">
@@ -129,10 +170,10 @@
             <input id="waitlist-contact" type="text" required placeholder="例如：name@company.com 或微信号" />
           </div>
           <div class="field">
-            <label for="waitlist-note">使用场景或需求说明（选填）</label>
+            <label for="waitlist-note">操作系统与使用场景（选填）</label>
             <textarea id="waitlist-note" rows="3" placeholder="简述您的操作系统（macOS/Windows/Android/iOS）和期望功能..."></textarea>
           </div>
-          <button class="btn btn-primary-full" type="submit">提交预约并生成申请信息</button>
+          <button class="btn btn-primary-full" type="submit">生成申请单并选择发送方式</button>
         </form>
         <div id="waitlist-result" class="status-bar" role="status" aria-live="polite" hidden></div>
       </div>

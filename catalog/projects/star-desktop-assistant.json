@@ -1,0 +1,49 @@
+{
+  "id": "star-desktop-assistant",
+  "name": "Star 桌面自动化工作台（概念前瞻）",
+  "shortDesc": "跨设备同步客户需求、一键打包并自动分发到 Star AI Hub 的桌面客户端，正在封闭内测中。",
+  "category": "内测前瞻",
+  "status": "beta-waitlist",
+  "version": "Preview",
+  "updatedAt": "2026-12-16",
+  "icon": "★",
+  "accent": "#7c3aed",
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
+  "tags": [
+    "闭源商业版",
+    "内测预约",
+    "跨设备同步"
+  ],
+  "liveUrl": "",
+  "downloads": [],
+  "features": [
+    "自动接收来自表单、飞书或企微的客户需求并生成标准化任务单",
+    "多台开发机通过 GitHub Actions 自动编译并汇总更新到统一官网",
+    "内置授权校验与版本静默更新机制，保护核心商业逻辑"
+  ],
+  "installSteps": [
+    "当前处于早期内测打磨阶段，暂未开放公开安装包下载。",
+    "点击「申请内测」留下联系方式与使用场景，开放测试资格后将优先发送专属下载通道。"
+  ],
+  "changelog": [
+    "Preview (2026-12-16)：开放概念展示与首批种子用户内测预约。"
+  ],
+  "license": "商业闭源软件 · 内测邀请制",
+  "order": 90,
+  "tier": "roadmap",
+  "downloadablePlatforms": [],
+  "waitlistPlatforms": [
+    "macOS",
+    "Windows"
+  ],
+  "coverImage": "assets/previews/star-desktop-assistant.svg",
+  "screenshots": [
+    {
+      "src": "assets/previews/star-desktop-assistant.svg",
+      "caption": "产品能力与架构预览示意图"
+    }
+  ]
+}

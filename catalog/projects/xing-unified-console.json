@@ -1,0 +1,53 @@
+{
+  "id": "xing-unified-console",
+  "name": "星八客 · 多平台矩阵统一指挥台 (Xing Unified Console)",
+  "shortDesc": "面向多设备与多平台运营的一体化 Windows 桌面指挥台，集成星图定时发布、星说智能互动、星圈私域协同、实时未读聚合、可视化多机投屏与多级权限工作台。",
+  "category": "AI 自动化",
+  "status": "beta-waitlist",
+  "allowWaitlist": true,
+  "waitlistLabel": "申请内测 / 企业版部署",
+  "version": "v6.0.44",
+  "updatedAt": "2026-12-17",
+  "icon": "X8",
+  "accent": "#0f766e",
+  "platforms": [
+    "Windows"
+  ],
+  "tags": [
+    "多平台矩阵",
+    "桌面指挥台",
+    "AI 拟稿防封",
+    "闭源受邀分发"
+  ],
+  "liveUrl": "",
+  "downloads": [],
+  "features": [
+    "原生 Windows Edge WebView2 商业桌面端，单实例托盘常驻、防重复启动，支持独立商业化部署",
+    "统一整合星图图文发布、星说精准互动、星圈私域协同与实时未读收件箱，支持按优先等级分流与人工审核编辑",
+    "内置公域防封敏感词校验、多渠道资料包钩子严格匹配、防刷屏冷却及闲时错峰防风控调度",
+    "内置 scrcpy 与 ADB 运行时组件，支持多台 Android 终端集中绑定、一键高清投屏与可视化状态巡检",
+    "支持自定义接入 DeepSeek、Gemini 及 OpenAI 兼容大模型接口，全部运行状态与配置本地独立存储，核心源码闭源保护"
+  ],
+  "installSteps": [
+    "本项目采用闭源受邀分发机制，公开门户不提供二进制安装包直接下载，以保护核心算法与商业策略。",
+    "请点击「申请内测 / 企业版部署」提交联系方式与团队设备规模，审核通过后将一对一发放专属授权安装包与部署指引。",
+    "获得授权包后解压至本地 Windows 10/11 目录，填入您自己的大模型 API Key 并绑定 Android 设备即可启用。"
+  ],
+  "changelog": [
+    "v6.0.44 (2026-12-17)：支持星图/星说/星圈统一调度、防焦点丢失 AI 拟稿编辑器、严格匹配资料包钩子引擎、闲时互加守护进程及内置 scrcpy/ADB 运行时，采用闭源受邀制面向企业与种子用户分发。"
+  ],
+  "license": "闭源商业软件 · 受邀内测与授权部署制（公开门户仅展示产品能力，不分发源码或公开二进制包）",
+  "order": 30,
+  "tier": "flagship",
+  "downloadablePlatforms": [],
+  "waitlistPlatforms": [
+    "Windows"
+  ],
+  "coverImage": "assets/previews/xing-unified-console.svg",
+  "screenshots": [
+    {
+      "src": "assets/previews/xing-unified-console.svg",
+      "caption": "产品能力与架构预览示意图"
+    }
+  ]
+}

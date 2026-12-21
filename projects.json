@@ -4,7 +4,18 @@
     "tagline": "精选自研 AI 软件与自动化工具中心 · 免费下载 · 在线即用 · 内测抢先体验",
     "author": "Star Studio",
     "licenseNotice": "本门户展示软件均为原创发行产物。公开页面仅提供使用说明、在线工具与编译安装包分发，核心源码受版权保护。",
-    "contactUrl": "https://github.com/watsoncdus/star-ai-hub/issues"
+    "contactUrl": "https://github.com/watsoncdus/star-ai-hub/issues",
+    "baseUrl": "https://watsoncdus.github.io/star-ai-hub/",
+    "leadCapture": {
+      "webhookUrl": "",
+      "contactEmail": "",
+      "githubIssueNewUrl": "https://github.com/watsoncdus/star-ai-hub/issues/new",
+      "wechatHint": "纯静态门户不会自动上传隐私；可点击复制申请单发给开发者微信，或通过上方公开反馈通道提交。"
+    },
+    "analytics": {
+      "provider": "",
+      "token": ""
+    }
   },
   "projects": [
     {
@@ -55,7 +66,20 @@
       "changelog": [
         "v1.0.0 (2026-12-17)：首个公开发布的 Windows 64 位前后端一体化闭源编译发行版（免 Python / 免 Node.js）；集成文本与 .docx 四步保格式流水线、Turnitin 反对称去排比规则、嵌套公式与代码块保护、五维译后审查评分卡与抽取式字数校准面板。"
       ],
-      "license": "闭源专有许可 · 公开门户仅分发编译后的 Windows 运行产物与安装使用说明，核心算法与私有源代码完全隔离保护；仅供合规学术辅助与译后校对评估使用"
+      "license": "闭源专有许可 · 公开门户仅分发编译后的 Windows 运行产物与安装使用说明，核心算法与私有源代码完全隔离保护；仅供合规学术辅助与译后校对评估使用",
+      "order": 10,
+      "tier": "flagship",
+      "downloadablePlatforms": [
+        "Windows"
+      ],
+      "waitlistPlatforms": [],
+      "coverImage": "assets/previews/xingjiang-papershift.svg",
+      "screenshots": [
+        {
+          "src": "assets/previews/xingjiang-papershift.svg",
+          "caption": "产品能力与架构预览示意图"
+        }
+      ]
     },
     {
       "id": "xingbian",
@@ -107,7 +131,22 @@
       "changelog": [
         "v1.0.0 (2026-12-17)：首个公开发布的 macOS Apple Silicon (arm64) 独立闭源发行版（.dmg）；经 12 轮对抗质检（240 项自动化回归）与 3 轮 Apple M3 实机测试验证（Core Audio BlackHole 2ch 多进程回环、OBS 虚拟摄像头推流、真实浏览器与闭源 App 验收，并修复局部配置补丁设备保留问题）。"
       ],
-      "license": "闭源专有许可 · 公开门户仅分发编译后的运行产物与安装文档，核心源代码与私有素材完全隔离保护；人像与声音功能仅限本人或知情同意场景离线使用"
+      "license": "闭源专有许可 · 公开门户仅分发编译后的运行产物与安装文档，核心源代码与私有素材完全隔离保护；人像与声音功能仅限本人或知情同意场景离线使用",
+      "order": 20,
+      "tier": "flagship",
+      "downloadablePlatforms": [
+        "macOS"
+      ],
+      "waitlistPlatforms": [
+        "Windows"
+      ],
+      "coverImage": "assets/previews/xingbian.svg",
+      "screenshots": [
+        {
+          "src": "assets/previews/xingbian.svg",
+          "caption": "产品能力与架构预览示意图"
+        }
+      ]
     },
     {
       "id": "xing-unified-console",
@@ -147,7 +186,20 @@
       "changelog": [
         "v6.0.44 (2026-12-17)：支持星图/星说/星圈统一调度、防焦点丢失 AI 拟稿编辑器、严格匹配资料包钩子引擎、闲时互加守护进程及内置 scrcpy/ADB 运行时，采用闭源受邀制面向企业与种子用户分发。"
       ],
-      "license": "闭源商业软件 · 受邀内测与授权部署制（公开门户仅展示产品能力，不分发源码或公开二进制包）"
+      "license": "闭源商业软件 · 受邀内测与授权部署制（公开门户仅展示产品能力，不分发源码或公开二进制包）",
+      "order": 30,
+      "tier": "flagship",
+      "downloadablePlatforms": [],
+      "waitlistPlatforms": [
+        "Windows"
+      ],
+      "coverImage": "assets/previews/xing-unified-console.svg",
+      "screenshots": [
+        {
+          "src": "assets/previews/xing-unified-console.svg",
+          "caption": "产品能力与架构预览示意图"
+        }
+      ]
     },
     {
       "id": "xing-voice-bridge",
@@ -200,7 +252,89 @@
       "changelog": [
         "v3.4.0 (2026-12-18)：正式上线 Android 原生 V2 签名 APK（零 Google Play 依赖）、双端实时通话文字同步、手机打字直发、多电脑一键热切换、广播级音频均衡与外放增响。"
       ],
-      "license": "闭源商业发行 · 公开门户仅分发闭源编译客户端与使用说明，核心源码与私有中转服务完全隔离"
+      "license": "闭源商业发行 · 公开门户仅分发闭源编译客户端与使用说明，核心源码与私有中转服务完全隔离",
+      "order": 40,
+      "tier": "flagship",
+      "downloadablePlatforms": [
+        "Android"
+      ],
+      "waitlistPlatforms": [
+        "iOS",
+        "macOS",
+        "Windows"
+      ],
+      "coverImage": "assets/previews/xing-voice-bridge.svg",
+      "screenshots": [
+        {
+          "src": "assets/previews/xing-voice-bridge.svg",
+          "caption": "产品能力与架构预览示意图"
+        }
+      ]
+    },
+    {
+      "id": "web-software-factory",
+      "name": "Web Software Factory 自动化流水线插件",
+      "shortDesc": "面向 Antigravity 的端到端批量建站引擎：4 套母版模板、需求完整度评分、7 层质量门禁（含 Playwright 真浏览器校验）、自愈 Diff、增量迭代与一键发布。",
+      "category": "AI 插件",
+      "status": "released",
+      "version": "v0.2.0",
+      "updatedAt": "2026-12-22",
+      "icon": "AI",
+      "accent": "#4f46e5",
+      "platforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "tags": [
+        "Antigravity 插件",
+        "4 套母版模板",
+        "7 层真浏览器门禁"
+      ],
+      "liveUrl": "",
+      "downloads": [
+        {
+          "platform": "macOS / Linux / Windows (Python 3.9+ 通用发行包)",
+          "label": "下载跨平台发行包 (.zip)",
+          "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/v0.2.0/web-software-factory-v0.2.0.zip",
+          "mirrorUrl": "",
+          "size": "100 KB",
+          "sha256": "8e5efb172bfbafdb20f814bea8753a73ba5368e538d23bc74ffc62322281313d"
+        }
+      ],
+      "features": [
+        "内置 4 套高质量母版模板：static-web-tool（单页工具）、marketing-landing（营销落地页）、dashboard-app（数据看板 + CSV）、fullstack-mini（Python SQLite API + 离线前端）",
+        "7 层确定性质量门禁：文件契约、HTML/SEO、JS/CSS 与 DOM ID 交叉检查、Node 语法、Spec 契约、HTTP 冒烟、测试脚本与 Playwright 真浏览器桌面/手机溢出及报错检测",
+        "需求完整度评估（intake）与 Webhook 归一化入队，自愈 Diff 追踪、Token/费用监控与 --max-budget 成本熔断",
+        "本地交互式控制台（preview）、保留 Git 历史的增量迭代（iterate）与一键同步 Star AI Hub（publish）"
+      ],
+      "installSteps": [
+        "点击上方「下载跨平台发行包 (.zip)」下载 web-software-factory-v0.2.0.zip 并解压到任意目录（支持含空格/中文路径）。",
+        "macOS 可双击 install.command 或在终端运行 ./install.sh；Linux 运行 ./install.sh；Windows 双击 install.bat（自动绕过 PowerShell ExecutionPolicy）。",
+        "安装脚本会自动执行 python3 factory_cli.py doctor 检查环境，卸载只需运行 uninstall.sh 或 uninstall.ps1。",
+        "进入解压后的 engine 目录运行 python3 factory_cli.py init && python3 factory_cli.py run --provider mock 即可验证完整流水线与 7 层浏览器门禁。"
+      ],
+      "changelog": [
+        "v0.2.0 (2026-12-22)：升级至 4 套母版模板、Layer 7 Playwright 真浏览器运行时门禁、intake 需求评估/Webhook 入队、成本预算护栏、自愈 Diff、增量迭代、交互控制台、doctor 自检与双击安装/卸载脚本。",
+        "v0.1.1 (2026-12-17)：移除全部本机硬编码路径实现真跨平台安装，升级多页子应用质量门禁与路径安全校验。",
+        "v0.1.0 (2026-12-16)：首个稳定版本，通过 10 轮压力与浏览器实测。"
+      ],
+      "license": "闭源商业许可 · 仅授权个人评估与内部部署",
+      "order": 50,
+      "tier": "flagship",
+      "downloadablePlatforms": [
+        "macOS",
+        "Windows",
+        "Linux"
+      ],
+      "waitlistPlatforms": [],
+      "coverImage": "assets/previews/web-software-factory.svg",
+      "screenshots": [
+        {
+          "src": "assets/previews/web-software-factory.svg",
+          "caption": "产品能力与架构预览示意图"
+        }
+      ]
     },
     {
       "id": "json-toolkit",
@@ -235,7 +369,20 @@
       "changelog": [
         "v1.0.0 (2026-12-16)：首个稳定版本，支持原始值 Diff、排序美化与深色模式。"
       ],
-      "license": "免费使用 · 仅分发前端运行产物"
+      "license": "免费使用 · 仅分发前端运行产物",
+      "order": 60,
+      "tier": "labs",
+      "downloadablePlatforms": [
+        "Web"
+      ],
+      "waitlistPlatforms": [],
+      "coverImage": "assets/previews/json-toolkit.png",
+      "screenshots": [
+        {
+          "src": "assets/previews/json-toolkit.png",
+          "caption": "实时网页工具截图"
+        }
+      ]
     },
     {
       "id": "focus-pomodoro",
@@ -268,7 +415,20 @@
       "changelog": [
         "v1.0.0 (2026-12-16)：支持回车快速建任务、模式状态高亮与本地持久化。"
       ],
-      "license": "免费使用"
+      "license": "免费使用",
+      "order": 70,
+      "tier": "labs",
+      "downloadablePlatforms": [
+        "Web"
+      ],
+      "waitlistPlatforms": [],
+      "coverImage": "assets/previews/focus-pomodoro.png",
+      "screenshots": [
+        {
+          "src": "assets/previews/focus-pomodoro.png",
+          "caption": "实时网页工具截图"
+        }
+      ]
     },
     {
       "id": "compound-calc",
@@ -301,56 +461,20 @@
       "changelog": [
         "v1.0.0 (2026-12-16)：上线移动端自适应 SVG 柱状图与带 BOM 的 CSV 导出。"
       ],
-      "license": "免费使用"
-    },
-    {
-      "id": "web-software-factory",
-      "name": "Web Software Factory 自动化流水线插件",
-      "shortDesc": "面向 Antigravity 的端到端批量建站引擎：需求队列、标准脚手架、6 层确定性门禁与自愈修复闭环。",
-      "category": "AI 插件",
-      "status": "released",
-      "version": "v0.1.1",
-      "updatedAt": "2026-12-17",
-      "icon": "AI",
-      "accent": "#4f46e5",
-      "platforms": [
-        "macOS",
-        "Windows",
-        "Linux"
+      "license": "免费使用",
+      "order": 80,
+      "tier": "labs",
+      "downloadablePlatforms": [
+        "Web"
       ],
-      "tags": [
-        "Antigravity 插件",
-        "批量自动化",
-        "6 层质量门禁"
-      ],
-      "liveUrl": "",
-      "downloads": [
+      "waitlistPlatforms": [],
+      "coverImage": "assets/previews/compound-calc.png",
+      "screenshots": [
         {
-          "platform": "macOS / Linux / Windows (Python 3.9+ 通用发行包)",
-          "label": "下载跨平台发行包 (.zip)",
-          "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/v0.1.1/web-software-factory-v0.1.1.zip",
-          "mirrorUrl": "",
-          "size": "58 KB",
-          "sha256": "de7360a55099903c5d6f6a9acf46a56e7f2bdf721cf3cb3c374bf9e2afdfdcda"
+          "src": "assets/previews/compound-calc.png",
+          "caption": "实时网页工具截图"
         }
-      ],
-      "features": [
-        "SQLite WAL 持久化任务队列，支持多线程并发批量开发与断点续跑",
-        "内置 6 层确定性质量门禁（文件契约、HTML/SEO、JS/CSS 语法与 DOM ID 交叉检查、Spec 契约、HTTP 冒烟、项目测试）",
-        "门禁失败自动回传精准报错日志触发自愈补丁循环，超限生成人工诊断报告",
-        "可插拔 AI Provider：支持本地 agy CLI、Gemini 4 API 与 OpenAI 兼容接口"
-      ],
-      "installSteps": [
-        "点击上方「下载跨平台发行包 (.zip)」下载 web-software-factory-v0.1.1.zip 并解压到任意目录。",
-        "macOS / Linux 运行 ./install.sh；Windows PowerShell 运行 .\\install.ps1，安装脚本会自动配置本机引擎路径并安装 Antigravity 插件。",
-        "进入解压后的 engine 目录运行 python3 factory_cli.py init && python3 factory_cli.py run --provider mock 即可验证完整流水线。",
-        "接入真实模型时可切换 --provider agy、--provider gemini 或 --provider openai_compat。"
-      ],
-      "changelog": [
-        "v0.1.1 (2026-12-17)：移除全部本机硬编码路径实现真跨平台安装（install.sh/install.ps1 自动适配路径），升级多页子应用质量门禁与 web-builder 执行权限。",
-        "v0.1.0 (2026-12-16)：通过 10 轮严格压力与浏览器实测、24 项回归测试与 agy plugin validate --strict 校验。"
-      ],
-      "license": "闭源商业许可 · 仅授权个人评估与内部部署"
+      ]
     },
     {
       "id": "star-desktop-assistant",
@@ -385,7 +509,21 @@
       "changelog": [
         "Preview (2026-12-16)：开放概念展示与首批种子用户内测预约。"
       ],
-      "license": "商业闭源软件 · 内测邀请制"
+      "license": "商业闭源软件 · 内测邀请制",
+      "order": 90,
+      "tier": "roadmap",
+      "downloadablePlatforms": [],
+      "waitlistPlatforms": [
+        "macOS",
+        "Windows"
+      ],
+      "coverImage": "assets/previews/star-desktop-assistant.svg",
+      "screenshots": [
+        {
+          "src": "assets/previews/star-desktop-assistant.svg",
+          "caption": "产品能力与架构预览示意图"
+        }
+      ]
     }
   ]
 }

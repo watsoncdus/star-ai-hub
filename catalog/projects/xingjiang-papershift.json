@@ -1,0 +1,63 @@
+{
+  "id": "xingjiang-papershift",
+  "name": "星降 AI · 英文学术论文非对称回译降 AI 工作台 (PaperShift Workbench)",
+  "shortDesc": "去程大模型拆解长难句为直白中文、回程本地纯传统 NMT（OPUS-MT / NLLB）打散统计指纹的英文学术论文保格式降 AI 与五维审查工作台，内置四大代码级硬红线。",
+  "category": "AI 学术工具",
+  "status": "released",
+  "allowWaitlist": true,
+  "waitlistLabel": "申请 CUDA 离线增强包 / 定制支持",
+  "version": "v1.0.0",
+  "updatedAt": "2026-12-17",
+  "icon": "PS",
+  "accent": "#0ea5e9",
+  "platforms": [
+    "Windows"
+  ],
+  "tags": [
+    "非对称回译降 AI",
+    "Word 保格式",
+    "四大代码级红线",
+    "闭源发行"
+  ],
+  "liveUrl": "",
+  "downloads": [
+    {
+      "platform": "Windows 10 / 11 (64 位 · 免 Python / 免 Node 独立编译包)",
+      "label": "下载 Windows 发行包 (.zip)",
+      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xingjiang-papershift-v1.0.0/PaperShiftWorkbench-v1.0.0-win64.zip",
+      "mirrorUrl": "",
+      "size": "20.06 MB",
+      "sha256": "c48ca321fe62fe167f142dc98dc7eff6561a105a2291ee810010eb66ab98bbf3"
+    }
+  ],
+  "features": [
+    "前后端一体化 Windows 64 位独立编译发行：无需预装 Python 或 Node.js，解压后双击 PaperShiftWorkbench.exe 即可在本地浏览器直接开启完整工作台",
+    "非对称异构回译引擎：去程支持任意 OpenAI 兼容接口（DeepSeek / OpenAI / 通义千问 / 本地 Ollama）主动拆解长难句，回程支持外挂本地纯传统 NMT（OPUS-MT / NLLB）彻底打散 LLM 统计指纹",
+    "Word（.docx）四步保格式流水线：自动跳过标题样式（Heading 1~9）、独立公式块与 References 全部条目（0 积分），保留表格、图片、脚注与原位排版",
+    "四大代码级硬红线：句内引文/公式/数值硬锁定、强制保留自然翻译腔（禁用黑盒风格润色）、EditBudgetGuard 最小粒度词级修复熔断、抽取式删句字数校准",
+    "100% 本地数据隐私与闭源保护：SQLite 任务历史、术语词库与积分账本全部存储于本机目录，公开门户仅分发编译运行产物与安装文档，核心源码完全私有隔离"
+  ],
+  "installSteps": [
+    "点击上方「下载 Windows 发行包 (.zip)」并核对 SHA256 校验值。",
+    "将压缩包完整解压至不含特殊字符的本地目录（推荐如 D:\\PaperShiftWorkbench\\，保持 PaperShiftWorkbench.exe 与 _internal 同目录）。",
+    "双击 PaperShiftWorkbench.exe 启动本地工作台（首次运行若出现 Windows SmartScreen 提示，点击「更多信息 → 仍要运行」），程序会自动生成默认 .env 并在浏览器打开 http://127.0.0.1:8000/。",
+    "默认内置零依赖离线演示模式便于体验全流程；打开目录内 .env 填入您的 DeepSeek / OpenAI / Ollama 接口即可启用真实去程引擎，并可按 INSTALL.md 挂载本地 CUDA OPUS-MT / NLLB 回程模型。"
+  ],
+  "changelog": [
+    "v1.0.0 (2026-12-17)：首个公开发布的 Windows 64 位前后端一体化闭源编译发行版（免 Python / 免 Node.js）；集成文本与 .docx 四步保格式流水线、Turnitin 反对称去排比规则、嵌套公式与代码块保护、五维译后审查评分卡与抽取式字数校准面板。"
+  ],
+  "license": "闭源专有许可 · 公开门户仅分发编译后的 Windows 运行产物与安装使用说明，核心算法与私有源代码完全隔离保护；仅供合规学术辅助与译后校对评估使用",
+  "order": 10,
+  "tier": "flagship",
+  "downloadablePlatforms": [
+    "Windows"
+  ],
+  "waitlistPlatforms": [],
+  "coverImage": "assets/previews/xingjiang-papershift.svg",
+  "screenshots": [
+    {
+      "src": "assets/previews/xingjiang-papershift.svg",
+      "caption": "产品能力与架构预览示意图"
+    }
+  ]
+}

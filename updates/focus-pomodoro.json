@@ -1,0 +1,16 @@
+{
+  "id": "focus-pomodoro",
+  "name": "番茄钟与专注任务计时器",
+  "version": "v1.0.0",
+  "status": "web-live",
+  "updatedAt": "2026-12-16",
+  "downloadablePlatforms": [
+    "Web"
+  ],
+  "waitlistPlatforms": [],
+  "downloads": [],
+  "changelog": [
+    "v1.0.0 (2026-12-16)：支持回车快速建任务、模式状态高亮与本地持久化。"
+  ],
+  "detailUrl": "https://watsoncdus.github.io/star-ai-hub/?app=focus-pomodoro"
+}

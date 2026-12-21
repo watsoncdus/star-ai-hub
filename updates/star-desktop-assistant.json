@@ -1,0 +1,17 @@
+{
+  "id": "star-desktop-assistant",
+  "name": "Star 桌面自动化工作台（概念前瞻）",
+  "version": "Preview",
+  "status": "beta-waitlist",
+  "updatedAt": "2026-12-16",
+  "downloadablePlatforms": [],
+  "waitlistPlatforms": [
+    "macOS",
+    "Windows"
+  ],
+  "downloads": [],
+  "changelog": [
+    "Preview (2026-12-16)：开放概念展示与首批种子用户内测预约。"
+  ],
+  "detailUrl": "https://watsoncdus.github.io/star-ai-hub/?app=star-desktop-assistant"
+}

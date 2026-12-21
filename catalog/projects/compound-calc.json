@@ -1,0 +1,46 @@
+{
+  "id": "compound-calc",
+  "name": "个人复利与定投收益计算器",
+  "shortDesc": "实时测算本金、月定投、年化收益率与逐年资产增长柱状图，支持 Excel 兼容 CSV 导出。",
+  "category": "Web 工具",
+  "status": "web-live",
+  "version": "v1.0.0",
+  "updatedAt": "2026-12-16",
+  "icon": "¥",
+  "accent": "#059669",
+  "platforms": [
+    "Web"
+  ],
+  "tags": [
+    "理财测算",
+    "SVG 图表",
+    "CSV 导出"
+  ],
+  "liveUrl": "apps/compound-calc/index.html",
+  "downloads": [],
+  "features": [
+    "实时联动测算初始本金、每月定投、预期年化收益率与 1–50 年周期",
+    "自动生成响应式 SVG 年度本金/复利堆叠柱状图与年度明细表",
+    "导出带 UTF-8 BOM 的 CSV 文件，macOS/Windows Excel 直接打开不乱码"
+  ],
+  "installSteps": [
+    "点击「在线体验」即可测算，点击页面内「导出 CSV 明细」即可保存表格。"
+  ],
+  "changelog": [
+    "v1.0.0 (2026-12-16)：上线移动端自适应 SVG 柱状图与带 BOM 的 CSV 导出。"
+  ],
+  "license": "免费使用",
+  "order": 80,
+  "tier": "labs",
+  "downloadablePlatforms": [
+    "Web"
+  ],
+  "waitlistPlatforms": [],
+  "coverImage": "assets/previews/compound-calc.png",
+  "screenshots": [
+    {
+      "src": "assets/previews/compound-calc.png",
+      "caption": "实时网页工具截图"
+    }
+  ]
+}
