@@ -300,8 +300,8 @@ window.STAR_AI_HUB_CATALOG = {
           "label": "下载跨平台发行包 (.zip)",
           "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/v0.2.0/web-software-factory-v0.2.0.zip",
           "mirrorUrl": "",
-          "size": "100 KB",
-          "sha256": "f3457fa9906005e197bd54976bb2865845d00291eb1e4b0e5bc4356d9e0cff3d"
+          "size": "101 KB",
+          "sha256": "566372fe40cc23d6f87a336634705abcc67526ebec969fbf80e2b90c158a1bfb"
         }
       ],
       "features": [
