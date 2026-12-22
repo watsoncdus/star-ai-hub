@@ -6,8 +6,8 @@
   "status": "released",
   "allowWaitlist": true,
   "waitlistLabel": "申请 Windows RTX 4090 版 / 定制支持",
-  "version": "v1.0.0",
-  "updatedAt": "2026-12-21",
+  "version": "v1.1.0",
+  "updatedAt": "2026-12-22",
   "icon": "XB",
   "accent": "#6366f1",
   "platforms": [
@@ -25,27 +25,28 @@
     {
       "platform": "macOS Apple Silicon (M1–M4 · 免 Python 原生编译包)",
       "label": "下载 macOS 发行包 (.dmg)",
-      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xingbian-v1.0.0/XingBian-v1.0.0-macOS-arm64.dmg",
+      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xingbian-v1.1.0/XingBian-v1.1.0-macOS-arm64.dmg",
       "mirrorUrl": "",
-      "size": "166.50 MB",
-      "sha256": "0ef1855794a518d65522045db14ed7bcac7ee28cfb15c4f775c19b209db7d4b5"
+      "size": "171.68 MB",
+      "sha256": "f45ff7ec7c5d245c99ad0ed657b01e0ea80c4743984c6a79f4ad333b0028ba8f"
     }
   ],
   "features": [
-    "100% 本地离线独立编译发行：无需预装 Python，17 个核心音视频与调度模块已编译为原生 ARM64 机器码，内置 Apple CoreML/ANE 硬件加速、MediaPipe 离线防穿帮追踪模型与 3 位高写实 AI 合成虚拟人",
-    "双引擎低延迟实时变声：内置神经音色与纯 DSP 变调双引擎，同时开放即插即用本地 AI 插件槽（RVC v2 ONNX 音色权重与 Seed-VC 零样本流式克隆），配合会议级降噪、VAD 门限与 Watchdog 防卡顿熔断",
-    "防穿帮四模式虚拟摄像头：自由切换参考人像驱动、原生面部重塑（肤色/五官/发色调整）、内置高写实 AI 虚拟人与风格化卡通化身，支持外挂 FasterLivePortrait ONNX，并内置手挡嘴、低头喝水、眼镜反光与大角度侧脸防穿帮护盾",
-    "动态主从音画对齐与独立开关：支持「仅变声」「仅变脸」「音画同开」一键组合切换及 Cmd/Ctrl+Shift+V 紧急直通保护，自动将较快流对齐至较慢流确保会议口型与声音同步",
-    "会议软件无缝路由：macOS 配合免费 BlackHole 2ch + OBS Virtual Camera、Windows 配合 VB-Cable + OBS Virtual Camera 即可直接接入腾讯会议与 Zoom，核心源码完全私有闭源保护"
+    "100% 本地离线独立编译发行：无需预装 Python，18 个核心音视频、防穿帮与系统调度模块已编译为原生 ARM64 机器码（包内 0 源码泄露），内置 Apple CoreML/ANE 硬件加速、MediaPipe 离线追踪模型与 8 位 1024×1024 摄影级写实 AI 虚拟人",
+    "声画合一「一键人设套件」与双模式控制台：默认提供零干扰「极简开会模式」，随时切换「专家调音模式」；内置多套声画人设并支持保存多达 50 套自定义套件与配置自动持久化（冷启动自动复位 Bypass 防社死）",
+    "会前自检与防社死三键安全栏：支持「5 秒试音对比」与「3 秒打板口型校准」会前自测，提供独立「紧急闭麦 (Mute)」「暂停画面隐私遮罩 (Video Hold)」「切回真实原声 (Bypass)」三键与快捷键（Cmd/Ctrl+Shift+M/H/V），切模式瞬间清空视频延迟队列绝不漏原画",
+    "双引擎低延迟实时变声 + 防穿帮四模式视觉：支持神经音色/纯 DSP 双引擎、参考人像驱动、本人面部重塑、AI 虚拟人与卡通化身，开放 RVC v2 / Seed-VC / FasterLivePortrait ONNX 本地模型中心（SHA256 原子下载与结构检测）并内置手挡嘴、低头、眼镜反光防穿帮护盾",
+    "首启体检向导与会议软件无缝路由：首次启动 5 步体检向导自动检测 BlackHole 2ch / OBS Virtual Camera 与系统隐私权限，支持隐私脱敏诊断包一键导出，无缝接入腾讯会议与 Zoom"
   ],
   "installSteps": [
     "macOS Apple Silicon (M1/M2/M3/M4)：点击上方「下载 macOS 发行包 (.dmg)」并核对 SHA256 校验值。",
     "双击打开 .dmg 镜像，将 XingBian.app 拖入 Applications（应用程序）文件夹；首次打开右键点击「打开」（或在终端执行 xattr -cr /Applications/XingBian.app）并授予麦克风与摄像头权限。",
-    "接入腾讯会议 / Zoom：安装免费虚拟声卡 BlackHole 2ch 与 OBS Studio（开启一次 OBS Virtual Camera）；在星变控制台将音频输出设为 BlackHole 2ch，在会议软件中分别选择 BlackHole 2ch 麦克风与 OBS Virtual Camera 摄像头。",
-    "可选高阶外挂模型：首次运行后可将 RVC v2 ONNX、Seed-VC 或 FasterLivePortrait ONNX 权重放入 ~/Library/Application Support/XingBian/models/ 对应子目录即可热加载。",
+    "按照首次启动「5 步体检向导」确认 BlackHole 2ch 虚拟声卡与 OBS Studio（OBS Virtual Camera），在星变控制台通过「5 秒试音对比」与「3 秒打板口型校准」完成会前自测。",
+    "接入腾讯会议 / Zoom：在会议软件中分别选择 BlackHole 2ch 麦克风与 OBS Virtual Camera 摄像头即可实时变声与防穿帮变脸。",
     "Windows (NVIDIA RTX 4090 / CUDA) 独立安装包采用受邀打包分发，可点击「申请 Windows RTX 4090 版 / 定制支持」获取。"
   ],
   "changelog": [
+    "v1.1.0 (2026-12-22 体验全面升级版)：完成全部 13 项 P0+P1+P2 产品体验升级——新增 5 位高写实内置虚拟人（共 8 位）、一键声画人设套件（含最多 50 套自定义）、极简/专家双模式控制台、会前 5 秒试音与 3 秒打板口型校准、防社死三键安全栏（Mute/Video Hold/Bypass）与配置持久化、首启 5 步体检向导、16:9/4:3 与 720p/1080p 推流、本地模型中心（SHA256 下载与 ONNX 检测）及脱敏诊断包导出；通过第 79–120 轮独立对抗与实机质检（全仓 2,129/2,129 测试全绿，第 118–120 轮全三面连续 3 轮 0 Bug 达标），并通过只读挂载闭源 DMG 全栈实机验收。",
     "v1.0.0 (2026-12-21 加固重编译版)：完成 78 轮独立对抗与实机质检（累计修复 303 项缺陷、1,342 项回归测试全过，第 76–78 轮全三面连续 3 轮 0 Bug 达标）；强化切隐私模式即时清空视频延迟队列防原画泄露、MediaPipe 并发锁与生命周期安全、本地 HTTP/WS 防 DNS 重绑定与 nosniff 头、ONNX 外部权重走私拦截、前端全 5 域并发与失败重对齐零分裂收敛、Windows VB-Audio Cable A/B 识别及 SOLA 无缝音频拼接，并完成只读挂载实机全栈验收。",
     "v1.0.0 (2026-12-17)：首个公开发布的 macOS Apple Silicon (arm64) 独立闭源发行版（.dmg）；经 12 轮对抗质检（240 项自动化回归）与 3 轮 Apple M3 实机测试验证（Core Audio BlackHole 2ch 多进程回环、OBS 虚拟摄像头推流、真实浏览器与闭源 App 验收，并修复局部配置补丁设备保留问题）。"
   ],
