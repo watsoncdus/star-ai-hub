@@ -1,12 +1,11 @@
 {
   "id": "xingbian",
   "name": "星变 · 实时 AI 变声与防穿帮视觉控制台 (XingBian)",
-  "shortDesc": "纯本地离线的实时 AI 变声与防穿帮四模式虚拟摄像头控制台，无缝路由至腾讯会议 / Zoom，支持外挂 RVC v2 / Seed-VC / FasterLivePortrait ONNX 模型与动态主从音画对齐。",
+  "shortDesc": "纯本地离线的实时 AI 变声与防穿帮四模式虚拟摄像头控制台，无缝路由至腾讯会议 / Zoom / Google Meet，双端提供免 Python 原生闭源发行包（macOS .dmg 与 Windows .exe / .zip），内置体检向导一键自动安装虚拟声卡与 OBS。",
   "category": "AI 音视频",
   "status": "released",
-  "allowWaitlist": true,
-  "waitlistLabel": "申请 Windows RTX 4090 版 / 定制支持",
-  "version": "v1.1.0",
+  "allowWaitlist": false,
+  "version": "v1.2.0",
   "updatedAt": "2026-12-22",
   "icon": "XB",
   "accent": "#6366f1",
@@ -18,47 +17,63 @@
     "实时 AI 变声",
     "防穿帮变脸",
     "音画同步",
+    "双端原生发行",
     "闭源发行"
   ],
   "liveUrl": "",
   "downloads": [
     {
-      "platform": "macOS Apple Silicon (M1–M4 · 免 Python 原生编译包)",
+      "platform": "macOS Apple Silicon (M1–M4 · CoreML 原生编译包 .dmg)",
       "label": "下载 macOS 发行包 (.dmg)",
-      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xingbian-v1.1.0/XingBian-v1.1.0-macOS-arm64.dmg",
+      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xingbian-v1.2.0/XingBian-v1.2.0-macOS-arm64.dmg",
       "mirrorUrl": "",
-      "size": "171.68 MB",
-      "sha256": "f45ff7ec7c5d245c99ad0ed657b01e0ea80c4743984c6a79f4ad333b0028ba8f"
+      "size": "172.78 MB",
+      "sha256": "e98118ef73875c0e71820f4a68a93c736b9789bc6b8dd765d5b8a766934899af"
+    },
+    {
+      "platform": "Windows x64 (RTX 4090 / DirectML · 标准图形安装包 .exe)",
+      "label": "下载 Windows 安装包 (.exe)",
+      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xingbian-v1.2.0/XingBian-v1.2.0-Windows-x64-Setup.exe",
+      "mirrorUrl": "",
+      "size": "158.08 MB",
+      "sha256": "d7f6bc524d3ce9b5ac92e35405651965acc9e9a9da53a6e6ba067cb00c087f8b"
+    },
+    {
+      "platform": "Windows x64 (免安装绿色便携版 .zip)",
+      "label": "下载 Windows 便携版 (.zip)",
+      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xingbian-v1.2.0/XingBian-v1.2.0-Windows-x64.zip",
+      "mirrorUrl": "",
+      "size": "224.33 MB",
+      "sha256": "d2b8d1517825d29733170d671f696817c1645e4b05e1d89309c57bf95c48d989"
     }
   ],
   "features": [
-    "100% 本地离线独立编译发行：无需预装 Python，18 个核心音视频、防穿帮与系统调度模块已编译为原生 ARM64 机器码（包内 0 源码泄露），内置 Apple CoreML/ANE 硬件加速、MediaPipe 离线追踪模型与 8 位 1024×1024 摄影级写实 AI 虚拟人",
-    "声画合一「一键人设套件」与双模式控制台：默认提供零干扰「极简开会模式」，随时切换「专家调音模式」；内置多套声画人设并支持保存多达 50 套自定义套件与配置自动持久化（冷启动自动复位 Bypass 防社死）",
-    "会前自检与防社死三键安全栏：支持「5 秒试音对比」与「3 秒打板口型校准」会前自测，提供独立「紧急闭麦 (Mute)」「暂停画面隐私遮罩 (Video Hold)」「切回真实原声 (Bypass)」三键与快捷键（Cmd/Ctrl+Shift+M/H/V），切模式瞬间清空视频延迟队列绝不漏原画",
-    "双引擎低延迟实时变声 + 防穿帮四模式视觉：支持神经音色/纯 DSP 双引擎、参考人像驱动、本人面部重塑、AI 虚拟人与卡通化身，开放 RVC v2 / Seed-VC / FasterLivePortrait ONNX 本地模型中心（SHA256 原子下载与结构检测）并内置手挡嘴、低头、眼镜反光防穿帮护盾",
-    "首启体检向导与会议软件无缝路由：首次启动 5 步体检向导自动检测 BlackHole 2ch / OBS Virtual Camera 与系统隐私权限，支持隐私脱敏诊断包一键导出，无缝接入腾讯会议与 Zoom"
+    "双端 100% 本地离线独立编译发行（macOS .dmg + Windows .exe / .zip）：无需预装 Python，18 个核心音视频、防穿帮与系统调度模块已编译为原生机器码（ARM64 .so / x64 .pyd，包内 0 源码泄露），内置 Apple CoreML/ANE 与 Windows DirectML（RTX 4090 / AMD / Intel 免装 CUDA Toolkit 开箱加速）",
+    "统一版本标识与「🧭 体检向导」一键自动安装：全链路统一标注 v1.2.0；首启自动检测虚拟声卡（BlackHole 2ch / VB-Cable）与 OBS Virtual Camera，缺失时一键调用系统官方包管理器（macOS Homebrew / Windows winget）合法自动安装，未安装管理器则自动打开官方下载页兜底",
+    "全会议软件无缝兼容：通过系统级虚拟声卡与 OBS Virtual Camera 透明路由至腾讯会议、Zoom、Google Meet（推荐 Chrome / Edge）、Microsoft Teams、Discord、飞书等音视频应用",
+    "声画合一「一键人设套件」与防社死三键安全栏：默认极简开会模式、随时切专家调音模式；提供「紧急闭麦 (Mute)」「暂停画面隐私遮罩 (Video Hold)」「切回真实原声 (Bypass)」与全局快捷键（Cmd/Ctrl+Shift+M/H/V），切模式瞬间清空视频延迟队列绝不漏原画",
+    "双引擎实时变声 + 防穿帮四模式视觉 + 本地模型中心：内置 8 位 1024×1024 写实 AI 虚拟人、MediaPipe 离线防穿帮追踪与手挡嘴/低头/眼镜反光护盾，支持 RVC v2 / Seed-VC / FasterLivePortrait ONNX 本地模型与 SHA256 校验，附带 5 秒试音对比、3 秒打板口型校准与脱敏诊断包导出"
   ],
   "installSteps": [
-    "macOS Apple Silicon (M1/M2/M3/M4)：点击上方「下载 macOS 发行包 (.dmg)」并核对 SHA256 校验值。",
-    "双击打开 .dmg 镜像，将 XingBian.app 拖入 Applications（应用程序）文件夹；首次打开右键点击「打开」（或在终端执行 xattr -cr /Applications/XingBian.app）并授予麦克风与摄像头权限。",
-    "按照首次启动「5 步体检向导」确认 BlackHole 2ch 虚拟声卡与 OBS Studio（OBS Virtual Camera），在星变控制台通过「5 秒试音对比」与「3 秒打板口型校准」完成会前自测。",
-    "接入腾讯会议 / Zoom：在会议软件中分别选择 BlackHole 2ch 麦克风与 OBS Virtual Camera 摄像头即可实时变声与防穿帮变脸。",
-    "Windows (NVIDIA RTX 4090 / CUDA) 独立安装包采用受邀打包分发，可点击「申请 Windows RTX 4090 版 / 定制支持」获取。"
+    "macOS Apple Silicon (M1–M4)：下载 .dmg 后核对 SHA256，双击将 XingBian.app 拖入 Applications 文件夹；首次右键点击「打开」（或终端执行 xattr -cr /Applications/XingBian.app）并授予麦克风与摄像头权限。",
+    "Windows x64 标准安装（推荐）：下载 XingBian-v1.2.0-Windows-x64-Setup.exe 后核对 SHA256，双击按向导安装至当前用户目录（无需管理员权限），自动生成开始菜单与可选桌面快捷方式；若 SmartScreen 提示未知开发者，核对校验码后点击「更多信息 → 仍要运行」。",
+    "Windows x64 绿色便携：下载 XingBian-v1.2.0-Windows-x64.zip 解压至任意目录，双击 XingBian.exe 即可直接启动使用。",
+    "首次启动在「🧭 体检向导」中一键检测并自动安装虚拟声卡（macOS BlackHole 2ch / Windows VB-Cable）与 OBS Studio（OBS Virtual Camera），完成「5 秒试音对比」与「3 秒打板口型校准」。",
+    "接入腾讯会议 / Zoom / Google Meet：在会议软件中将麦克风选为 BlackHole 2ch（macOS）或 CABLE Output（Windows），摄像头选为 OBS Virtual Camera，扬声器保持耳机防止啸叫（Google Meet 建议关闭自带二次降噪）。"
   ],
   "changelog": [
-    "v1.1.0 (2026-12-22 体验全面升级版)：完成全部 13 项 P0+P1+P2 产品体验升级——新增 5 位高写实内置虚拟人（共 8 位）、一键声画人设套件（含最多 50 套自定义）、极简/专家双模式控制台、会前 5 秒试音与 3 秒打板口型校准、防社死三键安全栏（Mute/Video Hold/Bypass）与配置持久化、首启 5 步体检向导、16:9/4:3 与 720p/1080p 推流、本地模型中心（SHA256 下载与 ONNX 检测）及脱敏诊断包导出；通过第 79–120 轮独立对抗与实机质检（全仓 2,129/2,129 测试全绿，第 118–120 轮全三面连续 3 轮 0 Bug 达标），并通过只读挂载闭源 DMG 全栈实机验收。",
-    "v1.0.0 (2026-12-21 加固重编译版)：完成 78 轮独立对抗与实机质检（累计修复 303 项缺陷、1,342 项回归测试全过，第 76–78 轮全三面连续 3 轮 0 Bug 达标）；强化切隐私模式即时清空视频延迟队列防原画泄露、MediaPipe 并发锁与生命周期安全、本地 HTTP/WS 防 DNS 重绑定与 nosniff 头、ONNX 外部权重走私拦截、前端全 5 域并发与失败重对齐零分裂收敛、Windows VB-Audio Cable A/B 识别及 SOLA 无缝音频拼接，并完成只读挂载实机全栈验收。",
-    "v1.0.0 (2026-12-17)：首个公开发布的 macOS Apple Silicon (arm64) 独立闭源发行版（.dmg）；经 12 轮对抗质检（240 项自动化回归）与 3 轮 Apple M3 实机测试验证（Core Audio BlackHole 2ch 多进程回环、OBS 虚拟摄像头推流、真实浏览器与闭源 App 验收，并修复局部配置补丁设备保留问题）。"
+    "v1.2.0 (2026-12-22 双端正式发行 & 一键自动安装版)：统一从 v1.0.0 清晰递进标注版本号（覆盖 CLI --version、API、控制台标题/徽章、诊断包及双端安装包）；「体检向导」升级为合法一键自动安装（Windows 官方 winget 自动安装 VB-Cable / OBS，macOS Homebrew 自动安装 BlackHole 2ch / OBS，失败自动跳转官方下载页）；正式上线 Windows x64 标准图形安装包（.exe）与绿色便携版（.zip），内置 DirectML GPU 加速与 Inno Setup 静默安装验收；双端（macOS .dmg + Windows .exe/.zip）均通过 0 源码泄露、18 个原生 Cython 模块与真实环境冒烟验收；全仓 2,138/2,138 测试全绿。",
+    "v1.1.0 (2026-12-22 体验全面升级版)：完成全部 13 项 P0+P1+P2 产品体验升级——新增 5 位高写实内置虚拟人（共 8 位）、一键声画人设套件（含最多 50 套自定义）、极简/专家双模式控制台、会前 5 秒试音与 3 秒打板口型校准、防社死三键安全栏（Mute/Video Hold/Bypass）与配置持久化、首启 5 步体检向导、16:9/4:3 与 720p/1080p 推流、本地模型中心（SHA256 下载与 ONNX 检测）及脱敏诊断包导出；通过第 79–120 轮独立对抗与实机质检（第 118–120 轮全三面连续 3 轮 0 Bug 达标）。",
+    "v1.0.0 (2026-12-17 / 2026-12-21)：首个闭源发行版本线（macOS Apple Silicon .dmg），经 12 轮对抗质检与 3 轮 M3 实机测试后完成 78 轮加固重编译（累计修复 303 项缺陷，第 76–78 轮连续 3 轮 0 Bug 达标）。"
   ],
-  "license": "闭源专有许可 · 公开门户仅分发编译后的运行产物与安装文档，核心源代码与私有素材完全隔离保护；人像与声音功能仅限本人或知情同意场景离线使用",
+  "license": "闭源专有许可 · 核心源码与 CI 构建全程托管于私有仓库隔离保护，公开门户仅分发编译后的运行产物与安装文档；人像与声音功能仅限本人或知情同意场景离线使用",
   "order": 20,
   "tier": "flagship",
   "downloadablePlatforms": [
-    "macOS"
-  ],
-  "waitlistPlatforms": [
+    "macOS",
     "Windows"
   ],
+  "waitlistPlatforms": [],
   "coverImage": "assets/previews/xingbian.svg",
   "screenshots": [
     {
