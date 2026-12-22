@@ -228,7 +228,7 @@ window.STAR_AI_HUB_CATALOG = {
       "status": "released",
       "allowWaitlist": true,
       "waitlistLabel": "申请桌面端 / iOS 内测",
-      "version": "v3.6.0",
+      "version": "v3.6.1",
       "updatedAt": "2026-12-22",
       "icon": "VB",
       "accent": "#0284c7",
@@ -249,10 +249,10 @@ window.STAR_AI_HUB_CATALOG = {
         {
           "platform": "Android 8.0+ (独立 APK · 免 Google Play)",
           "label": "下载 Android 原生客户端 (.apk)",
-          "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xing-voice-bridge-v3.6.0/XingVoiceBridge_v3.6.0_Android.apk",
+          "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xing-voice-bridge-v3.6.1/XingVoiceBridge_v3.6.1_Android.apk",
           "mirrorUrl": "",
           "size": "5.30 MB",
-          "sha256": "f83e84d484eae6651c936593c16bec8c49a451cdfc245e5111b4df706e74ed4f"
+          "sha256": "ea61c9236c0fd4b9a2b85b7f05d4646f12e9f7ff445a44822437256a54534915"
         }
       ],
       "features": [
@@ -269,6 +269,7 @@ window.STAR_AI_HUB_CATALOG = {
         "macOS / Windows 桌面伴侣端与 iOS 原生客户端（TestFlight）目前采用闭源受邀分发，请点击「申请桌面端 / iOS 内测」获取专属安装包。"
       ],
       "changelog": [
+        "v3.6.1 (2026-12-22)：升级 macOS 原生 WKWebView 独立桌面控制台窗口与全端真一键自动升级（自动下载、SHA-256 校验、退出替换并重启），同步包含 Android 原生 V2 签名 APK、双端实时文字同步、多电脑热切换与省流模式。",
         "v3.6.0 (2026-12-22)：正式上线 Android 原生 V2 签名 APK（零 Google Play 依赖）、双端实时通话文字同步、手机打字直发、多电脑一键热切换、广播级音频均衡与外放增响。"
       ],
       "license": "闭源商业发行 · 公开门户仅分发闭源编译客户端与使用说明，核心源码与私有中转服务完全隔离",

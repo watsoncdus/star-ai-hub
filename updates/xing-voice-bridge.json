@@ -1,7 +1,7 @@
 {
   "id": "xing-voice-bridge",
   "name": "星八客实时语音桥 (XingVoiceBridge)",
-  "version": "v3.6.0",
+  "version": "v3.6.1",
   "status": "released",
   "updatedAt": "2026-12-22",
   "downloadablePlatforms": [
@@ -16,13 +16,14 @@
     {
       "platform": "Android 8.0+ (独立 APK · 免 Google Play)",
       "label": "下载 Android 原生客户端 (.apk)",
-      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xing-voice-bridge-v3.6.0/XingVoiceBridge_v3.6.0_Android.apk",
+      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xing-voice-bridge-v3.6.1/XingVoiceBridge_v3.6.1_Android.apk",
       "mirrorUrl": "",
       "size": "5.30 MB",
-      "sha256": "f83e84d484eae6651c936593c16bec8c49a451cdfc245e5111b4df706e74ed4f"
+      "sha256": "ea61c9236c0fd4b9a2b85b7f05d4646f12e9f7ff445a44822437256a54534915"
     }
   ],
   "changelog": [
+    "v3.6.1 (2026-12-22)：升级 macOS 原生 WKWebView 独立桌面控制台窗口与全端真一键自动升级（自动下载、SHA-256 校验、退出替换并重启），同步包含 Android 原生 V2 签名 APK、双端实时文字同步、多电脑热切换与省流模式。",
     "v3.6.0 (2026-12-22)：正式上线 Android 原生 V2 签名 APK（零 Google Play 依赖）、双端实时通话文字同步、手机打字直发、多电脑一键热切换、广播级音频均衡与外放增响。"
   ],
   "detailUrl": "https://watsoncdus.github.io/star-ai-hub/?app=xing-voice-bridge"
