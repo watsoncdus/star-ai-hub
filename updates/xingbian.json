@@ -1,9 +1,9 @@
 {
   "id": "xingbian",
   "name": "星变 · 实时 AI 变声与防穿帮视觉控制台 (XingBian)",
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "status": "released",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "downloadablePlatforms": [
     "macOS"
   ],
@@ -14,13 +14,14 @@
     {
       "platform": "macOS Apple Silicon (M1–M4 · 免 Python 原生编译包)",
       "label": "下载 macOS 发行包 (.dmg)",
-      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xingbian-v1.0.0/XingBian-v1.0.0-macOS-arm64.dmg",
+      "url": "https://github.com/watsoncdus/star-ai-hub/releases/download/xingbian-v1.1.0/XingBian-v1.1.0-macOS-arm64.dmg",
       "mirrorUrl": "",
-      "size": "166.50 MB",
-      "sha256": "0ef1855794a518d65522045db14ed7bcac7ee28cfb15c4f775c19b209db7d4b5"
+      "size": "171.68 MB",
+      "sha256": "f45ff7ec7c5d245c99ad0ed657b01e0ea80c4743984c6a79f4ad333b0028ba8f"
     }
   ],
   "changelog": [
+    "v1.1.0 (2026-12-22 体验全面升级版)：完成全部 13 项 P0+P1+P2 产品体验升级——新增 5 位高写实内置虚拟人（共 8 位）、一键声画人设套件（含最多 50 套自定义）、极简/专家双模式控制台、会前 5 秒试音与 3 秒打板口型校准、防社死三键安全栏（Mute/Video Hold/Bypass）与配置持久化、首启 5 步体检向导、16:9/4:3 与 720p/1080p 推流、本地模型中心（SHA256 下载与 ONNX 检测）及脱敏诊断包导出；通过第 79–120 轮独立对抗与实机质检（全仓 2,129/2,129 测试全绿，第 118–120 轮全三面连续 3 轮 0 Bug 达标），并通过只读挂载闭源 DMG 全栈实机验收。",
     "v1.0.0 (2026-12-21 加固重编译版)：完成 78 轮独立对抗与实机质检（累计修复 303 项缺陷、1,342 项回归测试全过，第 76–78 轮全三面连续 3 轮 0 Bug 达标）；强化切隐私模式即时清空视频延迟队列防原画泄露、MediaPipe 并发锁与生命周期安全、本地 HTTP/WS 防 DNS 重绑定与 nosniff 头、ONNX 外部权重走私拦截、前端全 5 域并发与失败重对齐零分裂收敛、Windows VB-Audio Cable A/B 识别及 SOLA 无缝音频拼接，并完成只读挂载实机全栈验收。",
     "v1.0.0 (2026-12-17)：首个公开发布的 macOS Apple Silicon (arm64) 独立闭源发行版（.dmg）；经 12 轮对抗质检（240 项自动化回归）与 3 轮 Apple M3 实机测试验证（Core Audio BlackHole 2ch 多进程回环、OBS 虚拟摄像头推流、真实浏览器与闭源 App 验收，并修复局部配置补丁设备保留问题）。"
   ],
